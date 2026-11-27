@@ -35,7 +35,7 @@ export function SiteFooter() {
 
           {/* Die Menschen hinter PolySol: Foto, Name, Rolle und eine Zeile Erfahrung */}
           <div className="mt-24 lg:col-span-5 lg:col-start-8 lg:mt-0">
-            <h3 className="type-label text-muted">Deine Ansprechpartner</h3>
+            <h3 className="type-label text-muted">Ihre Ansprechpartner</h3>
             <ul className="mt-20 space-y-40 lg:mt-[calc(var(--spacing)*24)] lg:space-y-[calc(var(--spacing)*44)]">
               {contactPersons.map((person, index) => (
                 <li key={person.name} className="flex flex-col gap-16 sm:flex-row sm:gap-20 lg:gap-[calc(var(--spacing)*28)]">

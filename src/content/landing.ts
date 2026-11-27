@@ -16,8 +16,8 @@ export type ImageAsset = {
 /* ------------------------------------------------------------------ Hero */
 
 export const hero = {
-  title: "Wir sind dein persönlicher IT-Partner.",
-  lead: "Wir entwickeln, optimieren und betreuen deine IT.",
+  title: "Wir sind Ihr persönlicher IT-Partner.",
+  lead: "Wir entwickeln, optimieren und betreuen Ihre IT.",
   more: "Alle Leistungen",
   moreHref: "/#dienstleistungen",
   // Foto (Luzern, Pilatus und See in der Dämmerung), im Bild bereits blau eingefärbt und links
@@ -61,11 +61,11 @@ export const customerLogos = {
 export const about = {
   title: "Gute Software beginnt mit Zuhören.",
   paragraphs: [
-    "Wir sind ein kleines IT-Team aus Alpnachstad. Bevor wir Code schreiben, wollen wir verstehen, wie dein Unternehmen arbeitet.",
-    "Du hast **feste Ansprechpartner**, die deine Systeme kennen – und die du direkt anrufen kannst, wenn etwas nicht läuft.",
+    "Wir sind ein kleines IT-Team aus Alpnachstad. Bevor wir Code schreiben, wollen wir verstehen, wie Ihr Unternehmen arbeitet.",
+    "Sie haben **feste Ansprechpartner**, die Ihre Systeme kennen – und die Sie direkt anrufen können, wenn etwas nicht läuft.",
     "Wir bringen über 30 Jahre IT-Erfahrung mit, viel davon rund um Microsoft Dynamics AX. Und wenn das Projekt fertig ist, bleiben wir da.",
   ],
-  link: { label: "Lerne uns kennen", href: "/#kontakt" },
+  link: { label: "Lernen Sie uns kennen", href: "/#kontakt" },
   image: {
     src: "/images/photos/team-besprechung.jpg",
     alt: "Drei Kollegen besprechen sich gemeinsam an einem Tisch mit Laptop",
@@ -76,7 +76,7 @@ export const about = {
 /* ---------------------------------------------------------------- Kontakt */
 
 export const contact = {
-  title: "Lass uns sprechen",
+  title: "Sprechen wir miteinander",
   intro:
-    "Erzähl uns kurz, worum es geht – ein neues Projekt, eine Frage zu Dynamics AX oder ein Problem mit deiner IT. Wir melden uns persönlich bei dir.",
+    "Erzählen Sie uns kurz, worum es geht – ein neues Projekt, eine Frage zu Dynamics AX oder ein Problem mit Ihrer IT. Wir melden uns persönlich bei Ihnen.",
 };

@@ -39,7 +39,7 @@ export const contactPersons: ContactPerson[] = [
     name: "Daniel Künzler",
     role: "Projekte & Beratung",
     description:
-      "Kennt IT-Management aus der Praxis und leitet deine Projekte – mit über 20 Jahren IT-Erfahrung.",
+      "Kennt IT-Management aus der Praxis und leitet Ihre Projekte – mit über 20 Jahren IT-Erfahrung.",
     photo: "/images/team/daniel-kuenzler.jpg",
   },
 ];
@@ -59,7 +59,7 @@ export type NavItem = {
 export const navItems: NavItem[] = [
   { label: "Dienstleistungen", href: "/#dienstleistungen" },
   { label: "Über uns", href: "/#ueber-uns" },
-  { label: "Referenzen & Projekte", href: "/#referenzen" },
+  { label: "Referenzen & Projekte", href: "/referenzen" },
 ];
 
 /** «Kontakt» führt immer zum Kontaktformular auf der Startseite und setzt den Cursor ins erste Feld. */

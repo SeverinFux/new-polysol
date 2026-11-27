@@ -42,14 +42,14 @@ export const services: ServiceDetail[] = [
       position: "62% 50%",
     },
     teaser:
-      "Individuelle Software und Web-Applikationen, über Schnittstellen mit deinen bestehenden Systemen verbunden.",
-    lead: "Software, die zu deinen Abläufen passt – und sich mit dem verbindet, was du schon hast.",
+      "Individuelle Software und Web-Applikationen, über Schnittstellen mit Ihren bestehenden Systemen verbunden.",
+    lead: "Software, die zu Ihren Abläufen passt – und sich mit dem verbindet, was Sie schon haben.",
     intro:
-      "Standardsoftware deckt vieles ab, aber selten alles. Wir entwickeln Lösungen, die genau zu deinen Abläufen passen, und verbinden sie mit den Systemen, die bei dir bereits laufen – vom einfachen Web-Service bis zur kompletten Web-Applikation mit Anbindung an Microsoft Dynamics AX.",
+      "Standardsoftware deckt vieles ab, aber selten alles. Wir entwickeln Lösungen, die genau zu Ihren Abläufen passen, und verbinden sie mit den Systemen, die bei Ihnen bereits laufen – vom einfachen Web-Service bis zur kompletten Web-Applikation mit Anbindung an Microsoft Dynamics AX.",
     offerings: [
       {
         title: "Individuelle Softwarelösungen",
-        text: "Wenn keine Standardlösung passt, entwickeln wir Software, die auf deine Abläufe zugeschnitten ist – nicht umgekehrt.",
+        text: "Wenn keine Standardlösung passt, entwickeln wir Software, die auf Ihre Abläufe zugeschnitten ist – nicht umgekehrt.",
       },
       {
         title: "Web-Applikationen",
@@ -57,15 +57,15 @@ export const services: ServiceDetail[] = [
       },
       {
         title: "Schnittstellen",
-        text: "Wir verbinden deine Systeme, damit Daten zuverlässig fliessen. Sicherheit ist dabei inbegriffen, auf Wunsch zweistufig.",
+        text: "Wir verbinden Ihre Systeme, damit Daten zuverlässig fliessen. Sicherheit ist dabei inbegriffen, auf Wunsch zweistufig.",
       },
       {
         title: "Anpassung bestehender Anwendungen",
-        text: "Wir erweitern und modernisieren Software, die du bereits einsetzt, statt alles neu zu bauen.",
+        text: "Wir erweitern und modernisieren Software, die Sie bereits einsetzen, statt alles neu zu bauen.",
       },
       {
         title: "Projektplanung und -begleitung",
-        text: "Wir planen dein IT-Projekt mit dir und begleiten es von der ersten Analyse bis zur Übergabe.",
+        text: "Wir planen Ihr IT-Projekt gemeinsam mit Ihnen und begleiten es von der ersten Analyse bis zur Übergabe.",
       },
     ],
   },
@@ -82,13 +82,13 @@ export const services: ServiceDetail[] = [
     },
     teaser:
       "Dynamics AX von Axapta 3.0 bis 2012: Betreuung, Migration, Prozessanalyse und Dokumentation.",
-    lead: "Mehr aus deinem ERP und deinen Abläufen herausholen.",
+    lead: "Mehr aus Ihrem ERP und Ihren Abläufen herausholen.",
     intro:
-      "Ein ERP-System ist nur so gut wie die Prozesse dahinter. Wir kennen Microsoft Dynamics AX von Axapta 3.0 bis AX 2012, schauen uns deine Abläufe genau an und machen dein System schneller, verständlicher und besser dokumentiert.",
+      "Ein ERP-System ist nur so gut wie die Prozesse dahinter. Wir kennen Microsoft Dynamics AX von Axapta 3.0 bis AX 2012, schauen uns Ihre Abläufe genau an und machen Ihr System schneller, verständlicher und besser dokumentiert.",
     offerings: [
       {
         title: "Microsoft Dynamics AX und Axapta",
-        text: "Betreuung und Weiterentwicklung deines ERP – von der firmenübergreifenden Lösung bis zur einzelnen Anpassung.",
+        text: "Betreuung und Weiterentwicklung Ihres ERP – von der firmenübergreifenden Lösung bis zur einzelnen Anpassung.",
       },
       {
         title: "Migrationen und Datenübernahmen",
@@ -123,23 +123,23 @@ export const services: ServiceDetail[] = [
       "Hardware, Hosting und Telefonie aus einer Hand, dazu Wartung und Support – auch per Fernwartung.",
     lead: "Eine IT, die einfach läuft – und ein Ansprechpartner für alles.",
     intro:
-      "Als IT-Generalunternehmer kümmern wir uns um alles, was deine IT am Laufen hält: von Hardware, Hosting und Telefonie bis zu Wartung und Support. Und wir koordinieren deine Lieferanten, damit du dich auf dein Kerngeschäft konzentrieren kannst.",
+      "Als IT-Generalunternehmer kümmern wir uns um alles, was Ihre IT am Laufen hält: von Hardware, Hosting und Telefonie bis zu Wartung und Support. Und wir koordinieren Ihre Lieferanten, damit Sie sich auf Ihr Kerngeschäft konzentrieren können.",
     offerings: [
       {
         title: "Hardware, Hosting und Telefonie",
-        text: "Wir planen und liefern die passende Infrastruktur – abgestimmt auf die Grösse und die Abläufe deines Unternehmens.",
+        text: "Wir planen und liefern die passende Infrastruktur – abgestimmt auf die Grösse und die Abläufe Ihres Unternehmens.",
       },
       {
         title: "Wartung und Support",
-        text: "Wir halten deine Systeme am Laufen und helfen schnell, wenn etwas klemmt – auf Wunsch per Fernwartung.",
+        text: "Wir halten Ihre Systeme am Laufen und helfen schnell, wenn etwas klemmt – auf Wunsch per Fernwartung.",
       },
       {
-        title: "Koordination deiner IT-Lieferanten",
-        text: "Wir sprechen mit Softwarehäusern, Hardwarelieferanten, Netzwerkspezialisten und Providern – damit du es nicht musst.",
+        title: "Koordination Ihrer IT-Lieferanten",
+        text: "Wir sprechen mit Softwarehäusern, Hardwarelieferanten, Netzwerkspezialisten und Providern – damit Sie es nicht müssen.",
       },
       {
         title: "Projektleitung",
-        text: "Wächst dir ein IT-Projekt über den Kopf, übernehmen wir die Leitung – von der Analyse bis zum Supportvertrag.",
+        text: "Fehlt Ihnen intern die Zeit für ein IT-Projekt, übernehmen wir die Leitung – von der Analyse bis zum Supportvertrag.",
       },
       {
         title: "Langfristige Betreuung",
@@ -162,23 +162,23 @@ export const moreServicesTile = {
   id: "weitere-leistungen",
   title: "Und vieles Weiteres!",
   tone: "dark" as ServiceTone,
-  note: "Etwas anderes im Kopf? Frag uns einfach.",
-  teaser: "Projektleitung, Beratung und die Koordination deiner IT-Lieferanten.",
+  note: "Etwas anderes im Sinn? Fragen Sie uns einfach.",
+  teaser: "Projektleitung, Beratung und die Koordination Ihrer IT-Lieferanten.",
   href: "/#kontakt",
   linkLabel: "Projekt besprechen",
 };
 
 export const servicesSection = {
-  title: "Was wir für dich tun",
+  title: "Was wir für Sie tun",
   intro:
-    "Als IT-Generalunternehmer behalten wir das Ganze im Blick und koordinieren auf Wunsch auch deine anderen Lieferanten.",
+    "Als IT-Generalunternehmer behalten wir das Ganze im Blick und koordinieren auf Wunsch auch Ihre anderen Lieferanten.",
 };
 
 /** Vorgehen – auf allen Dienstleistungsseiten gleich. */
 export const processSteps: ServiceOffering[] = [
   {
     title: "Zuhören",
-    text: "Wir lernen dein Unternehmen, deine Abläufe und deine bestehenden Systeme kennen.",
+    text: "Wir lernen Ihr Unternehmen, Ihre Abläufe und Ihre bestehenden Systeme kennen.",
   },
   {
     title: "Planen",
@@ -186,7 +186,7 @@ export const processSteps: ServiceOffering[] = [
   },
   {
     title: "Umsetzen",
-    text: "Wir setzen um, testen mit unserem eigenen Testteam und führen die Lösung zusammen mit deinem Team ein.",
+    text: "Wir setzen um, testen mit unserem eigenen Testteam und führen die Lösung zusammen mit Ihrem Team ein.",
   },
   {
     title: "Begleiten",

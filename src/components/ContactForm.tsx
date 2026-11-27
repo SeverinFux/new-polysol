@@ -14,16 +14,16 @@ import { HandDrawnArrow } from "./ui/HandDrawnArrow";
 
 const fieldErrorMessages: Record<ContactFormField, Record<"required" | "invalid", string>> = {
   name: {
-    required: "Bitte gib deinen Namen ein.",
-    invalid: "Bitte gib deinen Namen ein.",
+    required: "Bitte geben Sie Ihren Namen ein.",
+    invalid: "Bitte geben Sie Ihren Namen ein.",
   },
   email: {
-    required: "Bitte gib deine E-Mail-Adresse ein.",
+    required: "Bitte geben Sie Ihre E-Mail-Adresse ein.",
     invalid: "Diese E-Mail-Adresse scheint nicht zu stimmen.",
   },
   message: {
-    required: "Bitte schreib uns eine kurze Nachricht.",
-    invalid: "Bitte schreib uns eine kurze Nachricht.",
+    required: "Bitte schreiben Sie uns eine kurze Nachricht.",
+    invalid: "Bitte schreiben Sie uns eine kurze Nachricht.",
   },
 };
 
@@ -164,7 +164,7 @@ export function ContactForm({ mailServiceReady, className }: ContactFormProps) {
       {!mailServiceReady && state.status !== "not-configured" && (
         <Notice>
           Hinweis: Das Formular ist noch nicht mit einem E-Mail-Dienst verbunden. Bis dahin
-          erreichst du uns direkt unter <MailLink /> oder{" "}
+          erreichen Sie uns direkt unter <MailLink /> oder{" "}
           <span className="whitespace-nowrap">{company.phone}</span>.
         </Notice>
       )}
@@ -205,25 +205,25 @@ function StatusMessage({ status }: { status: ContactFormState["status"] }) {
   switch (status) {
     case "invalid":
       return (
-        <p className="type-small mt-16 text-error">Bitte prüfe die markierten Felder.</p>
+        <p className="type-small mt-16 text-error">Bitte prüfen Sie die markierten Felder.</p>
       );
     case "not-configured":
       return (
         <Notice tone="strong">
-          Deine Nachricht wurde <strong>nicht</strong> gesendet: Das Formular ist noch nicht mit
-          einem E-Mail-Dienst verbunden. Bitte schreib uns vorerst direkt an <MailLink />.
+          Ihre Nachricht wurde <strong>nicht</strong> gesendet: Das Formular ist noch nicht mit
+          einem E-Mail-Dienst verbunden. Bitte schreiben Sie uns vorerst direkt an <MailLink />.
         </Notice>
       );
     case "error":
       return (
         <Notice tone="strong">
-          Beim Senden ist etwas schiefgelaufen. Bitte versuch es später noch einmal oder schreib
-          uns an <MailLink />.
+          Beim Senden ist etwas schiefgelaufen. Bitte versuchen Sie es später noch einmal oder
+          schreiben Sie uns an <MailLink />.
         </Notice>
       );
     case "sent":
       return (
-        <Notice tone="strong">Danke für deine Nachricht! Wir melden uns so bald wie möglich.</Notice>
+        <Notice tone="strong">Danke für Ihre Nachricht! Wir melden uns so bald wie möglich.</Notice>
       );
     default:
       return null;
