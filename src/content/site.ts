@@ -1,0 +1,66 @@
+/**
+ * Firmendaten und Navigation.
+ *
+ * Kontaktangaben und Ansprechpartner übernommen von polysol.ch (Stand November 2026) –
+ * vor dem Livegang prüfen. Hinweis: Die Website läuft auf polysol.ch, die E-Mail-Adresse
+ * dort lautet auf polysol.com.
+ */
+export const company = {
+  name: "PolySol GmbH",
+  email: "info@polysol.com",
+  phone: "+41 44 586 57 75",
+  phoneHref: "tel:+41445865775",
+  address: {
+    street: "Dellacher 23",
+    postalCode: "6053",
+    city: "Alpnachstad",
+    canton: "OW",
+  },
+} as const;
+
+export type ContactPerson = {
+  name: string;
+  role: string;
+  /** Kurzbeschreibung, gestützt auf polysol.ch (Seite «Ihre Ansprechpartner»). */
+  description: string;
+  /** Porträt von polysol.ch, Rahmen entfernt. */
+  photo: string;
+};
+
+export const contactPersons: ContactPerson[] = [
+  {
+    name: "Stefan Kale",
+    role: "Software Engineering & Beratung",
+    description:
+      "Dipl. Elektroingenieur HTL mit Nachdiplomstudien in Wirtschaftsingenieurwesen und Software Engineering. Über 30 Jahre IT-Erfahrung.",
+    photo: "/images/team/stefan-kale.jpg",
+  },
+  {
+    name: "Daniel Künzler",
+    role: "Projekte & Beratung",
+    description:
+      "Kennt IT-Management aus der Praxis und leitet deine Projekte – mit über 20 Jahren IT-Erfahrung.",
+    photo: "/images/team/daniel-kuenzler.jpg",
+  },
+];
+
+export type NavItem = {
+  label: string;
+  /** Immer mit führendem «/», damit die Links auch von Unterseiten aus funktionieren. */
+  href: `/${string}`;
+  /** Unterpunkte erscheinen als Dropdown (Desktop) bzw. eingerückt (Mobile). */
+  children?: { label: string; description: string; href: `/${string}`; image: string }[];
+};
+
+/**
+ * «Dienstleistungen» springt auf der Startseite zu den Kacheln; die Unterseiten erreicht man über
+ * das Dropdown. Die Unterpunkte werden in Header.tsx aus src/content/services.ts ergänzt.
+ */
+export const navItems: NavItem[] = [
+  { label: "Dienstleistungen", href: "/#dienstleistungen" },
+  { label: "Über uns", href: "/#ueber-uns" },
+  { label: "Referenzen & Projekte", href: "/#referenzen" },
+];
+
+/** «Kontakt» führt immer zum Kontaktformular auf der Startseite und setzt den Cursor ins erste Feld. */
+export const contactNavItem: NavItem = { label: "Kontakt", href: "/#kontakt" };
