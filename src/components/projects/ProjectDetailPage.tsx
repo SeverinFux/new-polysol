@@ -21,7 +21,6 @@ import { ProjectMedia, ProjectStatement } from "./parts";
  *      versetzter Farbfläche (wie auf den Dienstleistungsseiten).
  *   2. Inhaltsblöcke aus src/content/projects.ts (`detail.blocks`) – Text, Listen, Aussage, Bilder.
  *   3. Verkaufsfläche «Auch interessant für Ihr Unternehmen?» mit Preisanfrage.
- *   4. Zurück zur Übersicht.
  * Die Preisanfrage führt zum Kontaktbereich in der Fusszeile; dort ist das Projekt bereits als
  * Bezug in der E-Mail eingetragen (siehe ContactDirect).
  */
@@ -98,20 +97,8 @@ export function ProjectDetailPage({ project, detail }: { project: Project; detai
       </div>
 
       {/* 3 – Verkaufsfläche */}
-      <SalesCta projectName={project.name} />
+      <SalesCta projectName={project.name} projectId={project.id} />
 
-      {/* 4 – Zurück */}
-      <div className="page-container py-32 lg:py-[calc(var(--spacing)*40)]">
-        <Link
-          href={`/referenzen#${project.id}`}
-          className="type-link group inline-flex items-center gap-8 text-ink underline decoration-ink/25 decoration-1 underline-offset-6 hover:decoration-ink"
-        >
-          <span aria-hidden className="text-hero motion-safe:transition-transform motion-safe:duration-300 group-hover:-translate-x-2">
-            ←
-          </span>
-          Alle Referenzen &amp; Projekte
-        </Link>
-      </div>
     </main>
   );
 }
@@ -298,7 +285,7 @@ function GalleryBlock({ block }: { block: Extract<DetailBlock, { kind: "gallery"
 
 /* ---------------------------------------------------------------- Verkauf */
 
-function SalesCta({ projectName }: { projectName: string }) {
+function SalesCta({ projectName, projectId }: { projectName: string; projectId: string }) {
   return (
     <section aria-labelledby="sales-title" className="on-dark bg-hero">
       <div className="page-container grid-gap grid py-48 md:py-56 lg:py-[calc(var(--spacing)*80)] lg:grid-cols-12 lg:items-end">
@@ -330,6 +317,20 @@ function SalesCta({ projectName }: { projectName: string }) {
             <a href={company.phoneHref} className="whitespace-nowrap text-white underline underline-offset-4">
               {company.phone}
             </a>
+          </p>
+          {/* Zweiter, leiserer Weg: zurück zur Übersicht – direkt beim Projekt, von dem man kam. */}
+          <p className="type-small mt-24 border-t border-white/20 pt-20 text-white/75 lg:mt-[calc(var(--spacing)*28)] lg:pt-[calc(var(--spacing)*24)]">
+            Lieber zuerst weitere Beispiele ansehen?
+            <br />
+            <Link
+              href={`/referenzen#${projectId}`}
+              className="group mt-6 inline-flex items-center gap-8 font-medium text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+            >
+              <span aria-hidden className="motion-safe:transition-transform motion-safe:duration-300 group-hover:-translate-x-2">
+                ←
+              </span>
+              Alle Referenzen &amp; Projekte entdecken
+            </Link>
           </p>
         </Reveal>
       </div>
