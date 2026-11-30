@@ -16,8 +16,9 @@ export const metadata: Metadata = {
  * Referenzen & Projekte
  * ---------------------
  * 1. Kompakter Kopf: Titel, kurze Einleitung und typografische Sprungnavigation.
- * 2. Alle Projekte vollständig auf einer Seite – ohne Unterseiten, Modals oder Aufklappbares.
- *    Grosse Projekte erscheinen einzeln mit eigenem Auftritt, kleine paarweise gemeinsam.
+ * 2. Alle Projekte auf einer Seite, kompakt. Grosse Projekte erscheinen einzeln mit eigenem
+ *    Auftritt, kleine paarweise gemeinsam. Projekte mit `detail` verlinken zusätzlich auf ihre
+ *    Unterseite (/referenzen/<id>), alle anderen stehen vollständig hier.
  * 3. Projektanfrage als letzte, noch freie Projektzeile.
  * Inhalte: src/content/projects.ts.
  */
@@ -46,7 +47,7 @@ function ProjectFrame({ project, index }: { project: Project; index: number }) {
   const style = { "--g": index } as CSSProperties;
 
   return project.background === "tint" ? (
-    <div style={style} className="bg-[#f1f4f8] py-48 lg:py-[calc(var(--spacing)*72)]">
+    <div style={style} className="bg-[#f1f4f8] py-40 lg:py-[calc(var(--spacing)*56)]">
       <div className="page-container">{content}</div>
     </div>
   ) : (
@@ -69,12 +70,12 @@ export default function ReferencesPage() {
         <ProjectOverview projects={projects} className="lg:col-span-6 lg:col-start-7 lg:self-end" />
       </header>
 
-      <div className="flex flex-col gap-64 pb-[var(--space-section)] md:gap-72 lg:gap-[calc(var(--spacing)*88)]">
+      <div className="flex flex-col gap-56 pb-[var(--space-section)] md:gap-64 lg:gap-[calc(var(--spacing)*72)]">
         {toBlocks(projects).map((block) => (
           <ProjectReveal
             key={block.key}
             variant={block.variant}
-            className="flex flex-col gap-48 md:gap-56 lg:gap-[calc(var(--spacing)*64)]"
+            className="flex flex-col gap-40 md:gap-48 lg:gap-[calc(var(--spacing)*52)]"
           >
             {block.projects.map((project, index) => (
               <ProjectFrame key={project.id} project={project} index={index} />

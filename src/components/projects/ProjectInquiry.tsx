@@ -8,7 +8,7 @@ import { ArrowTextLink, ProjectGrid, type Slot } from "./parts";
  */
 
 const frame =
-  "flex h-full min-h-[140px] border border-dashed border-[#b9c3d2] lg:min-h-[calc(var(--spacing)*260)]";
+  "flex h-full min-h-[140px] border border-dashed border-[#b9c3d2] lg:min-h-[calc(var(--spacing)*190)]";
 
 export function inquirySlots(titleId = `${projectInquiry.id}-title`): Slot[] {
   return [

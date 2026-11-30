@@ -45,4 +45,10 @@ export const imageCredits: ImageCredit[] = [
     license: "CC BY-SA 3.0",
     source: "https://commons.wikimedia.org/wiki/File:Wikimedia_Servers-0001_42.jpg",
   },
+  {
+    subject: "Arbeitsplatz im Büro (Referenz KrabX)",
+    author: "Bookmark Content",
+    license: "CC BY-SA 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Bookmark-inside-office.jpg",
+  },
 ];

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import type { ImageAsset } from "@/content/landing";
 import type { ProjectLogo, ProjectSection } from "@/content/projects";
@@ -144,7 +145,7 @@ const statementTones = {
 export function ProjectStatement({ text, tone = "dark" }: { text: string; tone?: "light" | "dark" }) {
   return (
     <p
-      className={`type-intro flex h-full min-h-[180px] items-end p-24 lg:min-h-[calc(var(--spacing)*240)] lg:p-[calc(var(--spacing)*28)] ${statementTones[tone]}`}
+      className={`type-intro flex h-full min-h-[140px] items-end p-24 lg:min-h-[calc(var(--spacing)*150)] lg:p-[calc(var(--spacing)*28)] ${statementTones[tone]}`}
     >
       {text}
     </p>
@@ -154,7 +155,7 @@ export function ProjectStatement({ text, tone = "dark" }: { text: string; tone?:
 /** Schlichter Textlink mit Pfeil ↗ – wie «Lernen Sie uns kennen» auf der Startseite. */
 export function ArrowTextLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <a
+    <Link
       href={href}
       className={`type-link group inline-block text-ink underline decoration-ink/25 decoration-1 underline-offset-6 hover:decoration-ink motion-safe:transition-colors ${className}`}
     >
@@ -165,6 +166,6 @@ export function ArrowTextLink({ href, children, className = "" }: { href: string
       >
         ↗
       </span>
-    </a>
+    </Link>
   );
 }

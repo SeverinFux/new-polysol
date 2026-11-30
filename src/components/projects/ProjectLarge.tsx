@@ -1,13 +1,15 @@
 import Image from "next/image";
 import type { ImageAsset } from "@/content/landing";
-import type { LargeProject } from "@/content/projects";
-import { ProjectGrid, ProjectMedia, ProjectSections, ProjectStatement, type Slot } from "./parts";
+import { projectDetailLinkLabel, projectHref, type LargeProject } from "@/content/projects";
+import { ArrowTextLink, ProjectGrid, ProjectMedia, ProjectSections, ProjectStatement, type Slot } from "./parts";
 
 /*
  * Grosses Projekt: zwei bis drei Rasterzeilen, mehrere zusammengehörende Flächen.
  * Die Positionen werden je nach vorhandenen Bildern berechnet – fehlt ein Bild, rücken die
  * übrigen Flächen nach, statt eine Lücke zu hinterlassen. Bilder ohne festen Platz im Layout
  * erscheinen paarweise in zusätzlichen Zeilen.
+ * Hat das Projekt eine eigene Unterseite, entfallen hier die ergänzenden Abschnitte – sie stehen
+ * ausführlich auf der Unterseite, verlinkt über «Projekt entdecken ↗».
  */
 
 const FULL = "(min-width: 1024px) 50vw, 100vw";
@@ -28,7 +30,7 @@ export function largeProjectSlots(project: LargeProject, titleId = `${project.id
 
 function Intro({ project, titleId }: { project: LargeProject; titleId: string }) {
   return (
-    <div className="pb-12 lg:pb-[calc(var(--spacing)*24)]">
+    <div className="pb-8 lg:pb-[calc(var(--spacing)*16)]">
       {project.logo && (
         <Image
           src={project.logo.src}
@@ -42,13 +44,19 @@ function Intro({ project, titleId }: { project: LargeProject; titleId: string })
         {project.name}
       </h2>
       <p className="type-intro title-space max-w-[34ch] text-ink">{project.subtitle}</p>
-      <div className="mt-20 max-w-[58ch] space-y-12 lg:mt-[calc(var(--spacing)*28)]">
-        {project.description.map((paragraph) => (
+      <div className="mt-16 max-w-[58ch] space-y-12 lg:mt-[calc(var(--spacing)*20)]">
+        {/* Mit Unterseite genügt hier der erste Absatz – der Rest steht ausführlich auf der Unterseite. */}
+        {(project.detail ? project.description.slice(0, 1) : project.description).map((paragraph) => (
           <p key={paragraph} className="type-body">
             {paragraph}
           </p>
         ))}
       </div>
+      {project.detail && (
+        <ArrowTextLink href={projectHref(project)} className="mt-20 lg:mt-[calc(var(--spacing)*24)]">
+          {projectDetailLinkLabel}
+        </ArrowTextLink>
+      )}
     </div>
   );
 }
@@ -86,7 +94,7 @@ function imageLeadSlots(project: LargeProject, titleId: string): Slot[] {
   const has = (index: number) => index < project.images.length;
   const hasSide = has(1);
   const hasThird = has(2);
-  const sections = project.sections ?? [];
+  const sections = project.detail ? [] : (project.sections ?? []);
   // Rechts unten steht die Aussage – ohne Aussage das vierte Bild.
   const rightIsStatement = Boolean(project.statement);
   const hasRight = rightIsStatement || has(3);
@@ -110,7 +118,7 @@ function imageLeadSlots(project: LargeProject, titleId: string): Slot[] {
         <ProjectMedia
           image={main}
           sizes={FULL}
-          className={`aspect-[4/3] ${hasSide ? "lg:aspect-auto lg:h-full lg:min-h-[calc(var(--spacing)*560)]" : ""}`}
+          className={`aspect-[4/3] ${hasSide ? "lg:aspect-auto lg:h-full lg:min-h-[calc(var(--spacing)*340)]" : ""}`}
         />
       ),
     });
@@ -123,19 +131,20 @@ function imageLeadSlots(project: LargeProject, titleId: string): Slot[] {
       kind: "media",
       order: 2,
       image: side,
-      content: <ProjectMedia image={side} sizes={HALF} className="aspect-[4/3] lg:aspect-[16/10]" />,
+      content: <ProjectMedia image={side} sizes={HALF} className="aspect-[4/3] lg:aspect-[21/9]" />,
       className: "lg:self-end",
     });
   }
   if (hasThird) {
     slots.push({
       key: "third",
-      area: `${r} / 1 / ${r + 1} / 5`,
+      // Ohne Abschnitte teilen sich Bild und Aussage die Zeile.
+      area: sections.length > 0 ? `${r} / 1 / ${r + 1} / 5` : `${r} / 1 / ${r + 1} / 7`,
       span: hasSide ? 1 : 2,
       kind: "media",
       order: 3,
       image: third,
-      content: <ProjectMedia image={third} sizes={NARROW} className="aspect-[4/3] lg:aspect-square" />,
+      content: <ProjectMedia image={third} sizes={sections.length > 0 ? NARROW : HALF} className={`aspect-[4/3] ${sections.length > 0 ? "" : "lg:aspect-[3/1]"}`} />,
     });
   }
   if (sections.length > 0) {
@@ -153,7 +162,7 @@ function imageLeadSlots(project: LargeProject, titleId: string): Slot[] {
   if (hasRight) {
     slots.push({
       key: "right",
-      area: hasThird ? `${r} / 10 / ${r + 1} / 13` : `${r} / 8 / ${r + 1} / 13`,
+      area: !hasThird ? `${r} / 8 / ${r + 1} / 13` : sections.length > 0 ? `${r} / 10 / ${r + 1} / 13` : `${r} / 7 / ${r + 1} / 13`,
       span: 2,
       kind: rightIsStatement ? "statement" : "media",
       order: 4,
@@ -188,7 +197,7 @@ function textLeadSlots(project: LargeProject, titleId: string): Slot[] {
   const hasSecond = has(1);
   const hasThird = has(2);
   const hasFourth = has(3);
-  const sections = project.sections ?? [];
+  const sections = project.detail ? [] : (project.sections ?? []);
   const hasStack = sections.length > 0 || Boolean(project.statement);
 
   const slots: Slot[] = [

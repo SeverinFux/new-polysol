@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import type { SmallProject } from "@/content/projects";
-import { ProjectGrid, ProjectMedia, type Slot } from "./parts";
+import { projectDetailLinkLabel, projectHref, type SmallProject } from "@/content/projects";
+import { ArrowTextLink, ProjectGrid, ProjectMedia, type Slot } from "./parts";
 
 /*
  * Kleines Projekt: eine flache Zeile über die volle Breite, nie zwei nebeneinander.
@@ -27,7 +27,7 @@ export function smallProjectSlots(project: SmallProject, titleId = `${project.id
     <ProjectMedia
       image={project.images[0]}
       sizes="(min-width: 1024px) 30vw, 50vw"
-      className="aspect-[4/3] md:aspect-[2/1] lg:aspect-auto lg:h-full lg:min-h-[calc(var(--spacing)*260)]"
+      className="aspect-[4/3] md:aspect-[2/1] lg:aspect-auto lg:h-full lg:min-h-[calc(var(--spacing)*190)]"
     />
   ) : null;
   const hasExtra = extra !== null;
@@ -48,20 +48,25 @@ export function smallProjectSlots(project: SmallProject, titleId = `${project.id
       span: 2,
       kind: "text",
       order: 0,
-      className: `self-center py-8 ${right ? "lg:pr-[calc(var(--spacing)*32)]" : "lg:px-[calc(var(--spacing)*32)]"}`,
+      className: `self-center py-4 ${right ? "lg:pr-[calc(var(--spacing)*28)]" : "lg:px-[calc(var(--spacing)*28)]"}`,
       content: (
         <>
           <h2 id={titleId} className="type-h3">
             {project.name}
           </h2>
           <p className="type-body mt-4 text-muted">{project.subtitle}</p>
-          <div className="mt-16 max-w-[60ch] space-y-12 lg:mt-[calc(var(--spacing)*20)]">
+          <div className="mt-12 max-w-[60ch] space-y-12 lg:mt-[calc(var(--spacing)*16)]">
             {project.description.map((paragraph) => (
               <p key={paragraph} className="type-body">
                 {paragraph}
               </p>
             ))}
           </div>
+          {project.detail && (
+            <ArrowTextLink href={projectHref(project)} className="mt-16 lg:mt-[calc(var(--spacing)*20)]">
+              {projectDetailLinkLabel}
+            </ArrowTextLink>
+          )}
         </>
       ),
     },
@@ -78,7 +83,7 @@ export function smallProjectSlots(project: SmallProject, titleId = `${project.id
       logo: project.logo,
       content: (
         <div
-          className={`flex h-full items-center justify-center bg-mist p-24 lg:aspect-auto lg:min-h-[calc(var(--spacing)*260)] ${
+          className={`flex h-full items-center justify-center bg-mist p-24 lg:aspect-auto lg:min-h-[calc(var(--spacing)*190)] ${
             // Neben einem Bild gleiche Proportionen wie das Bild, damit beide Flächen gleich hoch sind.
             pair === 1 ? "aspect-[4/3] md:aspect-[2/1]" : "min-h-[140px]"
           }`}

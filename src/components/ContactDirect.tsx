@@ -1,4 +1,5 @@
 import { company } from "@/content/site";
+import { ContactMailLink } from "./ContactMailLink";
 import { buttonClasses } from "./ui/Button";
 import { HandDrawnArrow } from "./ui/HandDrawnArrow";
 
@@ -30,12 +31,7 @@ export function ContactDirect({ className = "" }: { className?: string }) {
 
       <div className="mt-32 border-l-2 border-ember pl-14 lg:mt-[calc(var(--spacing)*40)]">
         <p className="type-label text-muted">Lieber schriftlich?</p>
-        <a
-          href={`mailto:${company.email}`}
-          className="type-lead mt-6 inline-block text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
-        >
-          {company.email}
-        </a>
+        <ContactMailLink />
       </div>
     </div>
   );
