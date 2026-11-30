@@ -4,7 +4,7 @@ import { ArrowTextLink, ProjectGrid, type Slot } from "./parts";
 /*
  * Projektanfrage am Seitenende – gebaut wie ein kleines Projekt, nur sind Logo- und Bildfläche
  * noch leer und gestrichelt umrandet: Hier ist bereits Platz für das nächste Projekt reserviert.
- * Kein Banner, kein Button – ein schlichter Textlink führt zum Kontaktformular in der Fusszeile.
+ * Kein Banner, kein Button – ein schlichter Textlink führt zum Kontaktbereich in der Fusszeile.
  */
 
 const frame =

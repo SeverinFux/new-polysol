@@ -62,5 +62,5 @@ export const navItems: NavItem[] = [
   { label: "Referenzen & Projekte", href: "/referenzen" },
 ];
 
-/** «Kontakt» führt immer zum Kontaktformular auf der Startseite und setzt den Cursor ins erste Feld. */
+/** «Kontakt» führt immer zum Kontaktbereich (Telefon/E-Mail) auf der Startseite. */
 export const contactNavItem: NavItem = { label: "Kontakt", href: "/#kontakt" };

@@ -4,14 +4,13 @@ import { contact } from "@/content/landing";
 import { imageCredits } from "@/content/image-credits";
 import { serviceHref, services } from "@/content/services";
 import { company, contactPersons } from "@/content/site";
-import { isMailServiceConfigured } from "@/lib/contact-mail";
-import { ContactForm } from "./ContactForm";
+import { ContactDirect } from "./ContactDirect";
 
 const underline = "underline decoration-line underline-offset-4 hover:decoration-ink";
 
 /*
  * Fusszeile mit integriertem Kontaktbereich – auf jeder Seite gleich. Die Navigation «Kontakt»
- * führt zum Formular auf der Startseite und setzt den Cursor direkt ins erste Feld.
+ * führt hierher; Kontakt läuft direkt per Telefon oder E-Mail (kein Formular).
  */
 export function SiteFooter() {
   return (
@@ -27,10 +26,7 @@ export function SiteFooter() {
               {contact.title}
             </h2>
             <p className="type-lead title-space max-w-[40ch] text-ink">{contact.intro}</p>
-            <ContactForm
-              mailServiceReady={isMailServiceConfigured()}
-              className="mt-24 lg:mt-[calc(var(--spacing)*28)]"
-            />
+            <ContactDirect className="mt-24 lg:mt-[calc(var(--spacing)*28)]" />
           </div>
 
           {/* Die Menschen hinter PolySol: Foto, Name, Rolle und eine Zeile Erfahrung */}

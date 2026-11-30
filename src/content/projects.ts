@@ -92,7 +92,7 @@ export const projectInquiry = {
   id: "ihr-projekt",
   title: "Vielleicht steht hier bald Ihr Projekt.",
   text: "Sie benötigen eine individuelle IT-Lösung oder möchten bestehende Abläufe verbessern? Gemeinsam finden wir heraus, wie wir Sie unterstützen können.",
-  /** Das Kontaktformular steht in der Fusszeile jeder Seite – der Link bleibt auf dieser Seite. */
+  /** Der Kontaktbereich steht in der Fusszeile jeder Seite – der Link bleibt auf dieser Seite. */
   link: { label: "Projekt anfragen", href: "#kontakt" },
   /** Beschriftung der leeren Logo-Fläche. */
   logoPlaceholder: "Ihr Logo",

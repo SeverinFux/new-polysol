@@ -78,5 +78,5 @@ export const about = {
 export const contact = {
   title: "Sprechen wir miteinander",
   intro:
-    "Erzählen Sie uns kurz, worum es geht – ein neues Projekt, eine Frage zu Dynamics AX oder ein Problem mit Ihrer IT. Wir melden uns persönlich bei Ihnen.",
+    "Ein neues Projekt, eine Frage zu Dynamics AX oder ein Problem mit Ihrer IT? Rufen Sie uns an – Sie sprechen direkt mit uns, ohne Umwege.",
 };
