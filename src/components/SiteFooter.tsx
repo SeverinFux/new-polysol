@@ -5,6 +5,9 @@ import { serviceHref, services } from "@/content/services";
 import { company, contactPersons } from "@/content/site";
 import { ContactDirect } from "./ContactDirect";
 
+/** Farbfläche hinter dem Foto einer Ansprechperson (abwechselnd hell und dunkel). */
+const personTile = (index: number) => (index % 2 === 0 ? "bg-tile-light" : "bg-tile-dark");
+
 /** Links im dunklen Unterteil: weiss, feine Unterstreichung. */
 const underline = "underline decoration-white/30 underline-offset-4 hover:decoration-white";
 
@@ -35,7 +38,38 @@ export function SiteFooter() {
             {/* Die Menschen hinter PolySol: Foto, Name, Rolle und eine Zeile Erfahrung */}
             <div className="mt-24 lg:col-span-5 lg:col-start-8 lg:mt-0">
               <h3 className="type-label text-muted">Ihre Ansprechpartner</h3>
-              <ul className="mt-20 space-y-40 lg:mt-[calc(var(--spacing)*24)] lg:space-y-[calc(var(--spacing)*44)]">
+
+              {/*
+                Handy: beide Fotos nebeneinander, darunter die Texte untereinander. Der farbige
+                Streifen links am Text hat die Farbe der Fläche hinter dem zugehörigen Foto.
+              */}
+              <div className="sm:hidden">
+                <div aria-hidden className="mt-20 grid grid-cols-2 gap-20 pr-10">
+                  {contactPersons.map((person, index) => (
+                    <div key={person.name} className="relative">
+                      <div className={`absolute -right-10 -bottom-10 h-[70%] w-[78%] ${personTile(index)}`} />
+                      <div className="relative aspect-[184/221] bg-mist">
+                        <Image src={person.photo} alt="" fill sizes="50vw" className="object-cover" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <ul className="mt-36 space-y-24">
+                  {contactPersons.map((person, index) => (
+                    <li key={person.name} className="flex gap-14">
+                      <span aria-hidden className={`w-4 shrink-0 ${personTile(index)}`} />
+                      <div className="min-w-0">
+                        <p className="type-h4">{person.name}</p>
+                        <p className="type-small mt-2 font-semibold text-hero">{person.role}</p>
+                        <p className="type-small mt-8">{person.description}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Ab Tablet: Foto neben dem Text, Person für Person. */}
+              <ul className="mt-20 space-y-40 max-sm:hidden lg:mt-[calc(var(--spacing)*24)] lg:space-y-[calc(var(--spacing)*44)]">
                 {contactPersons.map((person, index) => (
                   <li
                     key={person.name}
@@ -44,9 +78,7 @@ export function SiteFooter() {
                     <div className="relative shrink-0 self-start">
                       <div
                         aria-hidden
-                        className={`absolute -right-10 -bottom-10 h-[70%] w-[78%] lg:-right-[calc(var(--spacing)*14)] lg:-bottom-[calc(var(--spacing)*14)] ${
-                          index === 0 ? "bg-tile-light" : "bg-tile-dark"
-                        }`}
+                        className={`absolute -right-10 -bottom-10 h-[70%] w-[78%] lg:-right-[calc(var(--spacing)*14)] lg:-bottom-[calc(var(--spacing)*14)] ${personTile(index)}`}
                       />
                       <div className="relative aspect-[184/221] w-[116px] bg-mist sm:w-[150px] lg:w-[max(150px,calc(var(--spacing)*184))]">
                         <Image

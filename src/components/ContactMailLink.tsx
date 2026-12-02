@@ -5,10 +5,10 @@ import { company } from "@/content/site";
 import { getLargeProject } from "@/content/projects";
 
 /**
- * E-Mail-Link im Kontaktbereich. Auf einer Projekt-Unterseite (/referenzen/<id>) wird das Projekt
- * als Bezug übernommen: Hinweis über der Adresse und vorausgefüllter Betreff der E-Mail.
+ * E-Mail-Link im Kontaktbereich. Auf einer Projekt-Unterseite (/referenzen/<id>) ist der Betreff
+ * der E-Mail mit dem Projekt vorausgefüllt (ohne sichtbaren Hinweis).
  */
-export function ContactMailLink() {
+export function ContactMailLink({ className = "" }: { className?: string }) {
   const pathname = usePathname();
   const match = pathname.match(/^\/referenzen\/([^/]+)\/?$/);
   const reference = match ? (getLargeProject(match[1])?.titel ?? null) : null;
@@ -18,18 +18,11 @@ export function ContactMailLink() {
     : `mailto:${company.email}`;
 
   return (
-    <>
-      {reference && (
-        <p className="type-small mt-6 text-ink">
-          Ihre Anfrage zu <strong className="font-semibold">{reference}</strong> – der Betreff ist bereits ausgefüllt.
-        </p>
-      )}
-      <a
-        href={href}
-        className="type-lead mt-6 inline-block text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
-      >
-        {company.email}
-      </a>
-    </>
+    <a
+      href={href}
+      className={`type-lead mt-6 inline-block text-ink underline decoration-line underline-offset-4 hover:decoration-ink ${className}`}
+    >
+      {company.email}
+    </a>
   );
 }

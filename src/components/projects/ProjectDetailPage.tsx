@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { company } from "@/content/site";
 import {
   projectSalesCta,
   referencesPage,
@@ -312,12 +311,6 @@ function SalesCta({ projectName, projectSlug }: { projectName: string; projectSl
               ↗
             </span>
           </Link>
-          <p className="type-small mt-16 text-white/75">
-            Oder rufen Sie direkt an:{" "}
-            <a href={company.phoneHref} className="whitespace-nowrap text-white underline underline-offset-4">
-              {company.phone}
-            </a>
-          </p>
           {/* Zweiter, leiserer Weg: zurück zur Übersicht – direkt beim Projekt, von dem man kam. */}
           <p className="type-small mt-24 border-t border-white/20 pt-20 text-white/75 lg:mt-[calc(var(--spacing)*28)] lg:pt-[calc(var(--spacing)*24)]">
             Lieber zuerst weitere Beispiele ansehen?
