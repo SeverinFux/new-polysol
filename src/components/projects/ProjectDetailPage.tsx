@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { company } from "@/content/site";
 import {
   projectSalesCta,
@@ -19,6 +18,9 @@ import { ProjectMedia, ProjectStatement } from "./parts";
  * Bewusst grosszügiger als die kompakte Übersicht:
  *   1. Kopf: Brotkrümel, Titel, Unterzeile und Kurzbeschreibung, darunter ein grosses Bild mit
  *      versetzter Farbfläche (wie auf den Dienstleistungsseiten).
+ * Auftritt: Der Kopftext ist sofort da (kein Ladeeffekt). Nur das grosse Kopfbild erscheint wie das
+ * Startseiten-Bild (ImageReveal: aufziehen und minim zoomen). Alles darunter – Texte und Bilder –
+ * blendet beim Scrollen ein wie die Inhalte der Startseite (Reveal).
  *   2. Inhaltsblöcke aus src/content/projects.ts (`detail.blocks`) – Text, Listen, Aussage, Bilder.
  *   3. Verkaufsfläche «Auch interessant für Ihr Unternehmen?» mit Preisanfrage.
  * Die Preisanfrage führt zum Kontaktbereich in der Fusszeile; dort ist das Projekt bereits als
@@ -36,7 +38,7 @@ export function ProjectDetailPage({ project, detail }: { project: Project; detai
     <main>
       {/* 1 – Kopf */}
       <section aria-labelledby="project-title" className="page-container pt-32 md:pt-40 lg:pt-[calc(var(--spacing)*48)]">
-        <nav aria-label="Brotkrümel" className="type-small fade-up text-muted" style={{ "--delay": "0.3s" } as CSSProperties}>
+        <nav aria-label="Brotkrümel" className="type-small text-muted">
           <Link href="/" className="hover:text-ink hover:underline">
             Startseite
           </Link>
@@ -48,40 +50,38 @@ export function ProjectDetailPage({ project, detail }: { project: Project; detai
 
         <div className="grid-gap mt-20 grid lg:mt-[calc(var(--spacing)*28)] lg:grid-cols-12">
           <div className="lg:col-span-7">
-            {project.logo && (
-              <Image
-                src={project.logo.src}
-                alt={project.logo.alt}
-                width={project.logo.width}
-                height={project.logo.height}
-                className="fade-up mb-24 h-28 w-auto lg:mb-[calc(var(--spacing)*32)] lg:h-[calc(var(--spacing)*32)]"
-                style={{ "--delay": "0.35s" } as CSSProperties}
-              />
-            )}
-            <h1 id="project-title" className="type-page fade-up" style={{ "--delay": "0.4s" } as CSSProperties}>
-              {project.name}
+            <Image
+              src={project.logo.src}
+              alt={project.logo.alt}
+              width={project.logo.width}
+              height={project.logo.height}
+              className="mb-24 h-28 w-auto lg:mb-[calc(var(--spacing)*32)] lg:h-[calc(var(--spacing)*32)]"
+            />
+            <h1 id="project-title" className="type-page">
+              {project.titel}
             </h1>
-            <p className="type-intro fade-up title-space max-w-[32ch] text-ink" style={{ "--delay": "0.5s" } as CSSProperties}>
-              {project.subtitle}
-            </p>
+            {project.untertitel && (
+              <p className="type-intro title-space max-w-[32ch] text-ink">
+                {project.untertitel}
+              </p>
+            )}
           </div>
-          <p
-            className="type-lead fade-up max-w-[46ch] text-text lg:col-span-4 lg:col-start-9 lg:self-end"
-            style={{ "--delay": "0.6s" } as CSSProperties}
-          >
+          <p className="type-lead max-w-[46ch] text-text lg:col-span-4 lg:col-start-9 lg:self-end">
             {detail.lead}
           </p>
         </div>
 
         {/* Grosses Bild mit versetzter Farbfläche */}
-        <div className="relative mt-32 mb-12 lg:mt-[calc(var(--spacing)*44)] lg:mb-[calc(var(--spacing)*20)]">
+        {/* Die Farbfläche ragt rechts und unten deutlich hervor – wie auf den Dienstleistungsseiten. */}
+        <div className="relative mt-32 mb-20 lg:mt-[calc(var(--spacing)*44)] lg:mb-[calc(var(--spacing)*40)]">
           <div
             aria-hidden
-            className="absolute -right-12 -bottom-12 h-[55%] w-[34%] bg-tile-light lg:-right-[calc(var(--spacing)*20)] lg:-bottom-[calc(var(--spacing)*20)]"
+            className="absolute -right-20 -bottom-20 h-[60%] w-[40%] bg-tile-light lg:-right-[calc(var(--spacing)*40)] lg:-bottom-[calc(var(--spacing)*40)]"
           />
           <ProjectMedia
             image={detail.heroImage}
             sizes="100vw"
+            reveal
             className="relative aspect-[16/10] lg:aspect-[21/9]"
           />
         </div>
@@ -97,7 +97,7 @@ export function ProjectDetailPage({ project, detail }: { project: Project; detai
       </div>
 
       {/* 3 – Verkaufsfläche */}
-      <SalesCta projectName={project.name} projectId={project.id} />
+      <SalesCta projectName={project.titel} projectSlug={project.slug} />
 
     </main>
   );
@@ -285,7 +285,7 @@ function GalleryBlock({ block }: { block: Extract<DetailBlock, { kind: "gallery"
 
 /* ---------------------------------------------------------------- Verkauf */
 
-function SalesCta({ projectName, projectId }: { projectName: string; projectId: string }) {
+function SalesCta({ projectName, projectSlug }: { projectName: string; projectSlug: string }) {
   return (
     <section aria-labelledby="sales-title" className="on-dark bg-hero">
       <div className="page-container grid-gap grid py-48 md:py-56 lg:py-[calc(var(--spacing)*80)] lg:grid-cols-12 lg:items-end">
@@ -323,7 +323,7 @@ function SalesCta({ projectName, projectId }: { projectName: string; projectId: 
             Lieber zuerst weitere Beispiele ansehen?
             <br />
             <Link
-              href={`/referenzen#${projectId}`}
+              href={`/referenzen#${projectSlug}`}
               className="group mt-6 inline-flex items-center gap-8 font-medium text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
             >
               <span aria-hidden className="motion-safe:transition-transform motion-safe:duration-300 group-hover:-translate-x-2">

@@ -67,7 +67,7 @@ export function ServicesMenu({ item }: { item: NavItem }) {
       onPointerLeave={onPointerLeave}
       onBlur={onBlur}
     >
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-4">
         <Link href={item.href} className={linkClasses} onClick={() => setOpen(false)}>
           {item.label}
         </Link>
@@ -78,7 +78,8 @@ export function ServicesMenu({ item }: { item: NavItem }) {
           aria-controls={panelId}
           aria-label={`${item.label}: Unterseiten ${open ? "schliessen" : "anzeigen"}`}
           onClick={() => setOpen((value) => !value)}
-          className="flex size-28 items-center justify-center text-ink"
+          // Pfeil bündig am rechten Rand: sonst wirkt der Abstand zum nächsten Menüpunkt grösser.
+          className="flex h-28 w-20 items-center justify-end text-ink"
         >
           <svg
             viewBox="0 0 12 8"

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { hero } from "@/content/landing";
@@ -6,6 +6,31 @@ import { serviceHref, services } from "@/content/services";
 import { HandDrawnArrow } from "./ui/HandDrawnArrow";
 
 const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperties;
+
+/** Hintergrund als <picture>: Hochformat auf dem Handy, Querformat ab 768 px (lädt nur eines). */
+function HeroBackground() {
+  // Nicht `preload`/`eager`: sonst lädt der Browser beide Fassungen (siehe Next-Doku «Art direction»).
+  const common = { alt: hero.background.alt, fill: true, fetchPriority: "high", sizes: "100vw" } as const;
+  const { props: desktop } = getImageProps({ ...common, src: hero.background.src });
+  const { props: mobile } = getImageProps({ ...common, src: hero.backgroundMobile.src });
+  return (
+    <picture>
+      <source media="(min-width: 768px)" srcSet={desktop.srcSet} sizes={desktop.sizes} />
+      <img
+        {...mobile}
+        alt={hero.background.alt}
+        className="object-cover object-[var(--pos-mobile)] md:object-[var(--pos)]"
+        style={
+          {
+            ...mobile.style,
+            "--pos": hero.background.position,
+            "--pos-mobile": hero.backgroundMobile.position,
+          } as CSSProperties
+        }
+      />
+    </picture>
+  );
+}
 
 export function Hero() {
   return (
@@ -16,22 +41,15 @@ export function Hero() {
       */}
       <div aria-hidden className="hero-reveal absolute inset-0 overflow-hidden bg-hero">
         <div className="hero-zoom absolute inset-0">
-          <Image
-            src={hero.background.src}
-            alt={hero.background.alt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-            style={{ objectPosition: hero.background.position }}
-          />
+          <HeroBackground />
         </div>
         {/*
-          Ruhiges, einheitliches Blau: die erste Fläche gleicht den Farbton an (das Abendrot
-          rechts verschwindet), die zweite dämpft Kontraste gleichmässig über das ganze Bild.
+          Kräftiges, einheitliches Blau: Der Berg soll nicht ablenken und erst auf den zweiten Blick
+          auffallen. Die erste Fläche färbt das Bild fast ganz ins PolySol-Blau, die zweite legt eine
+          dichte blaue Fläche darüber (ab Tablet hinter dem Text etwas dichter).
         */}
-        <div className="absolute inset-0 bg-hero opacity-60 mix-blend-color" />
-        <div className="absolute inset-0 bg-hero/35" />
+        <div className="absolute inset-0 bg-hero opacity-100 mix-blend-color" />
+        <div className="absolute inset-0 bg-hero/80 md:bg-transparent md:bg-linear-to-r md:from-hero/88 md:via-hero/80 md:to-hero/72" />
       </div>
 
       <div className="page-container relative py-96 md:py-[128px] lg:py-[calc(var(--spacing)*160)]">

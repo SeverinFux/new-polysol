@@ -37,9 +37,9 @@ export const services: ServiceDetail[] = [
     navDescription: "Individuelle Software, Web-Applikationen, Schnittstellen",
     tone: "light",
     image: {
-      src: "/images/photos/code-monitor.jpg",
-      alt: "Programmcode auf einem Bildschirm",
-      position: "62% 50%",
+      src: "/images/photos/code-editor.jpg",
+      alt: "Programmcode in einem Editor auf einem Bildschirm",
+      position: "60% 45%",
     },
     teaser:
       "Individuelle Software und Web-Applikationen, über Schnittstellen mit Ihren bestehenden Systemen verbunden.",
@@ -76,9 +76,9 @@ export const services: ServiceDetail[] = [
     navDescription: "Dynamics AX, Prozessanalyse, Dokumentation",
     tone: "dark",
     image: {
-      src: "/images/photos/besprechung-tabelle.jpg",
-      alt: "Besprechung vor einem Bildschirm mit einer Tabelle",
-      position: "58% 40%",
+      src: "/images/photos/besprechung-laptops.jpg",
+      alt: "Besprechung an einem Tisch mit mehreren Laptops",
+      position: "50% 40%",
     },
     teaser:
       "Dynamics AX von Axapta 3.0 bis 2012: Betreuung, Migration, Prozessanalyse und Dokumentation.",
@@ -115,9 +115,9 @@ export const services: ServiceDetail[] = [
     navDescription: "Hardware, Hosting, Wartung, Support",
     tone: "light",
     image: {
-      src: "/images/photos/netzwerk-switch.jpg",
-      alt: "Netzwerk-Switch mit eingesteckten Kabeln in einem Serverschrank",
-      position: "38% 60%",
+      src: "/images/photos/netzwerk-kabel.jpg",
+      alt: "Blaue Netzwerkkabel an Switches in einem Serverschrank",
+      position: "50% 35%",
     },
     teaser:
       "Hardware, Hosting und Telefonie aus einer Hand, dazu Wartung und Support – auch per Fernwartung.",

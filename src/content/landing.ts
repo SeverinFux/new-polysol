@@ -20,12 +20,18 @@ export const hero = {
   lead: "Wir entwickeln, optimieren und betreuen Ihre IT.",
   more: "Alle Leistungen",
   moreHref: "/#dienstleistungen",
-  // Foto (Luzern, Pilatus und See in der Dämmerung), im Bild bereits blau eingefärbt und links
-  // abgedunkelt (Quelle: src/content/image-credits.ts). Original-Hintergrund jederzeit austauschbar.
+  // Foto: Pilatus über dem Wald, im Bild bereits blau eingefärbt. Auf dem Handy erscheint die
+  // Hochformat-Fassung (`backgroundMobile`), ab Tablet-Breite das Querformat.
   background: {
-    src: "/images/hero-foto.jpg",
+    src: "/images/hero-berg.jpg",
     alt: "",
-    position: "70% 50%",
+    // Oben ausgerichtet, damit möglichst viel Himmel sichtbar bleibt.
+    position: "65% 0%",
+  } as ImageAsset,
+  backgroundMobile: {
+    src: "/images/hero-berg-mobil.jpg",
+    alt: "",
+    position: "50% 0%",
   } as ImageAsset,
 };
 

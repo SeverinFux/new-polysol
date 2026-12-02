@@ -7,6 +7,8 @@
  */
 export const company = {
   name: "PolySol GmbH",
+  /** Kurzer Satz neben dem Logo in der Fusszeile (angelehnt an den Hero der Startseite). */
+  claim: "Ihr persönlicher IT-Partner aus Alpnachstad.",
   email: "info@polysol.com",
   phone: "+41 44 586 57 75",
   phoneHref: "tel:+41445865775",
@@ -57,8 +59,8 @@ export type NavItem = {
  * das Dropdown. Die Unterpunkte werden in Header.tsx aus src/content/services.ts ergänzt.
  */
 export const navItems: NavItem[] = [
-  { label: "Dienstleistungen", href: "/#dienstleistungen" },
   { label: "Über uns", href: "/#ueber-uns" },
+  { label: "Dienstleistungen", href: "/#dienstleistungen" },
   { label: "Referenzen & Projekte", href: "/referenzen" },
 ];
 

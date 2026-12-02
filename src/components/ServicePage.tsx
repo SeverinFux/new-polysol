@@ -146,14 +146,22 @@ export function ServicePage({ service }: { service: ServiceDetail }) {
         aria-labelledby="vorgehen-title"
         className="on-dark relative scroll-mt-24 overflow-hidden bg-hero"
       >
-        <Image
-          src={hero.background.src}
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover opacity-70"
-          style={{ objectPosition: "70% 60%" }}
-        />
+        {/*
+          Unterer Teil des Bergbilds (Fels und Wald, nicht ganz unten), im selben ruhigen Blau wie auf der Startseite –
+          nur minim heller: Das Bild bleibt im Hintergrund, die weisse Schrift gut lesbar.
+        */}
+        <div aria-hidden className="absolute inset-0">
+          <Image
+            src={hero.background.src}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover"
+            style={{ objectPosition: "70% 78%" }}
+          />
+          <div className="absolute inset-0 bg-hero mix-blend-color" />
+          <div className="absolute inset-0 bg-hero/75" />
+        </div>
         <div className="page-container relative py-[var(--space-section)]">
           <Reveal className="max-w-[640px]">
             <h2 id="vorgehen-title" className="type-h2 text-white">

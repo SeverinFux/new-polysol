@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { company } from "@/content/site";
-import { getProject } from "@/content/projects";
+import { getLargeProject } from "@/content/projects";
 
 /**
  * E-Mail-Link im Kontaktbereich. Auf einer Projekt-Unterseite (/referenzen/<id>) wird das Projekt
@@ -11,8 +11,7 @@ import { getProject } from "@/content/projects";
 export function ContactMailLink() {
   const pathname = usePathname();
   const match = pathname.match(/^\/referenzen\/([^/]+)\/?$/);
-  const project = match ? getProject(match[1]) : undefined;
-  const reference = project?.detail ? project.name : null;
+  const reference = match ? (getLargeProject(match[1])?.titel ?? null) : null;
 
   const href = reference
     ? `mailto:${company.email}?subject=${encodeURIComponent(`Individuelle Preisanfrage – ${reference}`)}`
