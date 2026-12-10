@@ -8,6 +8,7 @@ import {
   type ProjectDetail,
 } from "@/content/projects";
 import { Arrow } from "../ui/Arrow";
+import { orangeSteps } from "../ui/orange";
 import { buttonClasses } from "../ui/Button";
 import { Reveal } from "../ui/Reveal";
 import { ProjectMedia, ProjectStatement } from "./parts";
@@ -208,10 +209,12 @@ function ListBlock({ block, continued }: { block: Extract<DetailBlock, { kind: "
             <li key={item.title}>
               <Reveal delay={(index % 2) * 0.1}>
                 <h3 className="type-h3 flex items-baseline gap-12">
-                  <span aria-hidden className="size-8 shrink-0 translate-y-[-2px] bg-tile-dark" />
+                  {/* Gleiche Aufzählungsquadrate wie «Was dazugehört» auf den Dienstleistungs-Seiten. */}
+                  <span aria-hidden className="size-10 shrink-0 translate-y-[-2px]" style={{ backgroundColor: orangeSteps[2] }} />
                   {item.title}
                 </h3>
-                <p className="type-body title-space pl-20">{item.text}</p>
+                {/* Einzug = Quadrat (10) + Abstand (12), damit der Text unter dem Titel steht. */}
+                <p className="type-body title-space pl-22">{item.text}</p>
               </Reveal>
             </li>
           ))}
@@ -302,14 +305,14 @@ function SalesCta({ projectName, projectSlug }: { projectName: string; projectSl
         <Reveal delay={0.1} className="mt-24 lg:col-span-4 lg:col-start-9 lg:mt-0">
           <Link
             href="#kontakt"
-            className={`group ${buttonClasses("md")} w-full bg-white! text-hero! hover:bg-mist! sm:w-auto`}
+            className={`group ${buttonClasses("md")} w-full bg-white! text-hero! hover:bg-sun! hover:text-white! sm:w-auto`}
           >
             {projectSalesCta.button}
             <span
               aria-hidden
-              className="inline-block motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-2 group-hover:-translate-y-2"
+              className="inline-block motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-2 group-hover:translate-y-2"
             >
-              <Arrow className="w-[1.3em] -rotate-45" />
+              <Arrow className="w-[1.3em] rotate-45" />
             </span>
           </Link>
           {/* Zweiter, leiserer Weg: zurück zur Übersicht – direkt beim Projekt, von dem man kam. */}
@@ -318,7 +321,7 @@ function SalesCta({ projectName, projectSlug }: { projectName: string; projectSl
             <br />
             <Link
               href={`/referenzen#${projectSlug}`}
-              className="group mt-6 inline-flex items-center gap-8 font-medium text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+              className="group mt-6 inline-flex items-center gap-8 font-medium text-white underline decoration-white/40 underline-offset-4 hover:text-sun hover:decoration-sun motion-safe:transition-colors motion-safe:duration-300"
             >
               <span aria-hidden className="motion-safe:transition-transform motion-safe:duration-300 group-hover:-translate-x-2">
                 <Arrow className="w-[1.6em] rotate-180" />

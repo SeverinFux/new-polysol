@@ -13,17 +13,21 @@ const IMAGE_LEFT = "22%";
 const IMAGE_WIDTH = "80%";
 const IMAGE_OVERHANG = "12%";
 
-const tones: Record<ServiceTone, { surface: string; hover: string; label: string }> = {
-  light: { surface: "bg-tile-light", hover: "group-hover:bg-[#9eb0c9]", label: "text-hero" },
-  dark: { surface: "bg-tile-dark", hover: "group-hover:bg-[#465e82]", label: "text-white" },
+// Beim Hover wird jede Kachel orange (Farbe «sun», wie der Kontakt-Button), der Titel weiss.
+const tones: Record<ServiceTone, { surface: string; label: string }> = {
+  light: { surface: "bg-tile-light", label: "text-hero group-hover:text-white motion-safe:transition-colors motion-safe:duration-500" },
+  dark: { surface: "bg-tile-dark", label: "text-white" },
 };
+
+/** Hover-Verläufe über dem Orange (dunkleres Orange, nicht Schwarz). */
+const hoverGradient = "bg-[linear-gradient(135deg,transparent_45%,rgb(150_50_0/0.28)_100%)]";
+const hoverGradientWithImage =
+  "bg-[radial-gradient(ellipse_at_top_right,rgb(120_40_0/0.55)_0%,transparent_60%),linear-gradient(135deg,transparent_35%,rgb(140_45_0/0.45)_100%)]";
 
 type ServiceCardProps = {
   href: string;
   title: string;
   tone: ServiceTone;
-  /** Fläche wird beim Hover orange statt dunkler (Farbe «sun», wie der Kontakt-Button). */
-  orangeHover?: boolean;
   /** Ohne Bild bleibt die Fläche frei (z. B. «Und vieles Weiteres!»). */
   image?: ImageAsset;
   /** Kurze Notiz oben in der Fläche (nur ohne Bild). */
@@ -37,7 +41,6 @@ export function ServiceCard({
   href,
   title,
   tone,
-  orangeHover = false,
   image,
   note,
   teaser,
@@ -45,7 +48,7 @@ export function ServiceCard({
   sizes = "(min-width: 1024px) 34vw, (min-width: 640px) 40vw, 80vw",
 }: ServiceCardProps) {
   const colors = tones[tone];
-  const surface = `${colors.surface} ${orangeHover ? "group-hover:bg-sun" : colors.hover}`;
+  const surface = `${colors.surface} group-hover:bg-sun`;
 
   return (
     <Link href={href} className="group block">
@@ -53,6 +56,16 @@ export function ServiceCard({
         <div
           className={`relative aspect-[4/3] lg:aspect-[16/9] motion-safe:transition-colors motion-safe:duration-500 ${surface}`}
         >
+          {/* Verlauf über dem Orange beim Hover, blendet zusammen mit der Hover-Farbe ein:
+              - ohne Bild: leise, fast einfarbig, nach unten rechts etwas dunkler
+              - mit Bild: kräftiger, zusätzlich oben rechts deutlich dunkler (unter dem Bild),
+                damit das Foto wie abgehoben wirkt – nur Verlauf, kein Schatten */}
+          <div
+            aria-hidden
+            className={`absolute inset-0 opacity-0 group-hover:opacity-100 motion-safe:transition-opacity motion-safe:duration-500 ${
+              image ? hoverGradientWithImage : hoverGradient
+            }`}
+          />
           {note && (
             <p className="type-body absolute top-16 right-16 left-16 max-w-[24ch] font-medium text-white lg:top-[calc(var(--spacing)*24)] lg:left-[calc(var(--spacing)*24)]">
               {note}

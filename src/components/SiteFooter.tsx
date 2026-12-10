@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HideOnPaths } from "./HideOnPaths";
+import { HomeLink } from "./HomeLink";
 import { contact } from "@/content/landing";
 import { serviceHref, services } from "@/content/services";
 import { company, contactPersons } from "@/content/site";
@@ -20,6 +22,8 @@ const underline = "underline decoration-white/30 underline-offset-4 hover:text-s
 export function SiteFooter() {
   return (
     <footer>
+      {/* Kontaktbereich: im Impressum ausgeblendet – dort stehen die Angaben schon im Text. */}
+      <HideOnPaths paths={["/impressum"]}>
       <section
         id="kontakt"
         aria-labelledby="kontakt-title"
@@ -102,22 +106,24 @@ export function SiteFooter() {
           </div>
         </div>
       </section>
+      </HideOnPaths>
 
       {/* Abschluss in tiefem Blau – klar getrennt vom hellen Kontaktbereich. */}
       <div className="bg-hero-deep text-white/75">
         <div className="page-container pt-48 md:pt-56 lg:pt-[calc(var(--spacing)*64)]">
           <div className="flex flex-col gap-24 border-b border-white/15 pb-32 md:flex-row md:items-end md:justify-between lg:pb-[calc(var(--spacing)*40)]">
-            <Link href="/" className="block w-[184px] md:w-[210px] lg:w-[calc(var(--spacing)*250)]">
+            <HomeLink className="block w-[216px] md:w-[248px] lg:w-[calc(var(--spacing)*300)]">
               {/* Das originale, farbige Logo. */}
               <Image
                 src="/images/polysol-logo-transparent.png"
                 alt="PolySol GmbH – zur Startseite"
                 width={1200}
                 height={210}
-                sizes="(min-width: 1024px) 250px, 210px"
-                className="block h-auto w-full"
+                sizes="(min-width: 1024px) 300px, 248px"
+                className="block h-auto w-full select-none"
+                draggable={false}
               />
-            </Link>
+            </HomeLink>
             <p className="type-lead max-w-[36ch] text-white/75">{company.claim}</p>
           </div>
 

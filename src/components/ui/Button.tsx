@@ -17,7 +17,7 @@ type Tone = "primary" | "accent";
 type LinkProps = Omit<ComponentProps<typeof Link>, "children"> & { children: ReactNode };
 
 const base =
-  "inline-flex items-center justify-center gap-12 font-medium whitespace-nowrap text-white disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center gap-12 font-medium whitespace-nowrap text-white disabled:cursor-not-allowed disabled:opacity-60 motion-safe:transition-colors motion-safe:duration-300";
 
 const tones: Record<Tone, string> = {
   primary: "bg-hero hover:bg-hero-deep",
