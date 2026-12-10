@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HideOnPaths } from "./HideOnPaths";
 import { HomeLink } from "./HomeLink";
+import { PolySolLogo } from "./PolySolLogo";
 import { contact } from "@/content/landing";
 import { serviceHref, services } from "@/content/services";
 import { company, contactPersons } from "@/content/site";
@@ -113,15 +114,10 @@ export function SiteFooter() {
         <div className="page-container pt-48 md:pt-56 lg:pt-[calc(var(--spacing)*64)]">
           <div className="flex flex-col gap-24 border-b border-white/15 pb-32 md:flex-row md:items-end md:justify-between lg:pb-[calc(var(--spacing)*40)]">
             <HomeLink className="block w-[216px] md:w-[248px] lg:w-[calc(var(--spacing)*300)]">
-              {/* Das originale, farbige Logo. */}
-              <Image
-                src="/images/polysol-logo-transparent.png"
-                alt="PolySol GmbH – zur Startseite"
-                width={1200}
-                height={210}
-                sizes="(min-width: 1024px) 300px, 248px"
+              <PolySolLogo
+                idPrefix="logo-footer"
+                title="PolySol GmbH – zur Startseite"
                 className="block h-auto w-full select-none"
-                draggable={false}
               />
             </HomeLink>
             <p className="type-lead max-w-[36ch] text-white/75">{company.claim}</p>
