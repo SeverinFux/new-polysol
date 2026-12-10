@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Header } from "@/components/Header";
+import { SamePageHashLinks } from "@/components/SamePageHashLinks";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <SiteFooter />
+        <SamePageHashLinks />
       </body>
     </html>
   );
