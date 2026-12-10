@@ -56,7 +56,7 @@ export function Header() {
               ),
             )}
             <li>
-              <ButtonLink href={contactNavItem.href} size="sm" arrow={false}>
+              <ButtonLink href={contactNavItem.href} size="sm" tone="accent" arrow={false}>
                 {contactNavItem.label}
               </ButtonLink>
             </li>

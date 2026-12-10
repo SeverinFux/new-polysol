@@ -162,6 +162,8 @@ export const moreServicesTile = {
   id: "weitere-leistungen",
   title: "Und vieles Weiteres!",
   tone: "dark" as ServiceTone,
+  /** Beim Hover wird die Fläche orange (Farbe «sun» wie der Kontakt-Button). */
+  orangeHover: true,
   note: "Etwas anderes im Sinn? Fragen Sie uns einfach.",
   teaser: "Projektleitung, Beratung und die Koordination Ihrer IT-Lieferanten.",
   href: "/#kontakt",

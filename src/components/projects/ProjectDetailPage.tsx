@@ -7,6 +7,7 @@ import {
   type Project,
   type ProjectDetail,
 } from "@/content/projects";
+import { Arrow } from "../ui/Arrow";
 import { buttonClasses } from "../ui/Button";
 import { Reveal } from "../ui/Reveal";
 import { ProjectMedia, ProjectStatement } from "./parts";
@@ -308,7 +309,7 @@ function SalesCta({ projectName, projectSlug }: { projectName: string; projectSl
               aria-hidden
               className="inline-block motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-2 group-hover:-translate-y-2"
             >
-              ↗
+              <Arrow className="w-[1.3em] -rotate-45" />
             </span>
           </Link>
           {/* Zweiter, leiserer Weg: zurück zur Übersicht – direkt beim Projekt, von dem man kam. */}
@@ -320,7 +321,7 @@ function SalesCta({ projectName, projectSlug }: { projectName: string; projectSl
               className="group mt-6 inline-flex items-center gap-8 font-medium text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
             >
               <span aria-hidden className="motion-safe:transition-transform motion-safe:duration-300 group-hover:-translate-x-2">
-                ←
+                <Arrow className="w-[1.6em] rotate-180" />
               </span>
               Alle Referenzen &amp; Projekte entdecken
             </Link>

@@ -38,6 +38,7 @@ export function Services() {
                 href={moreServicesTile.href}
                 title={moreServicesTile.title}
                 tone={moreServicesTile.tone}
+                orangeHover={moreServicesTile.orangeHover}
                 note={moreServicesTile.note}
                 teaser={moreServicesTile.teaser}
                 linkLabel={moreServicesTile.linkLabel}

@@ -3,8 +3,8 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { hero } from "@/content/landing";
 import { serviceHref, services } from "@/content/services";
-import { HandDrawnArrow } from "./ui/HandDrawnArrow";
-import { HeroAccent } from "./HeroAccent";
+import { Arrow } from "./ui/Arrow";
+import { AccentedText } from "./AccentWord";
 import { HeroLine } from "./HeroLine";
 
 const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperties;
@@ -31,19 +31,6 @@ function HeroBackground() {
         }
       />
     </picture>
-  );
-}
-
-/** Der Titel mit dem Wort «hero.accent», das orange wird. */
-function AccentedTitle() {
-  const [before, after] = hero.title.split(hero.accent);
-  if (after === undefined) return hero.title;
-  return (
-    <>
-      {before}
-      <HeroAccent>{hero.accent}</HeroAccent>
-      {after}
-    </>
   );
 }
 
@@ -75,7 +62,7 @@ export function Hero() {
           className="type-display fade-up max-w-[18ch] text-white"
           style={delay(0.5)}
         >
-          <AccentedTitle />
+          <AccentedText text={hero.title} accent={hero.accent} trigger="hero" />
         </h1>
 
         <p
@@ -96,7 +83,7 @@ export function Hero() {
                 <Link
                   href={serviceHref(service.slug)}
                   aria-label={service.title}
-                  className="text-white underline decoration-white/30 decoration-1 underline-offset-[0.3em] hover:decoration-white motion-safe:transition-colors motion-safe:duration-300"
+                  className="text-white underline decoration-white/30 decoration-1 underline-offset-[0.3em] hover:text-sun hover:decoration-sun motion-safe:transition-colors motion-safe:duration-300"
                 >
                   {service.shortTitle}
                 </Link>
@@ -108,10 +95,10 @@ export function Hero() {
             <li>
               <Link
                 href={hero.moreHref}
-                className="group inline-flex items-center gap-8 text-white/65 hover:text-white motion-safe:transition-colors motion-safe:duration-300"
+                className="group inline-flex items-center gap-8 text-white/65 hover:text-sun motion-safe:transition-colors motion-safe:duration-300"
               >
                 {hero.more}
-                <HandDrawnArrow className="w-22 shrink-0 motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-4 lg:w-[max(20px,calc(var(--spacing)*24))]" />
+                <Arrow className="w-22 shrink-0 motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-4 lg:w-[max(20px,calc(var(--spacing)*24))]" />
               </Link>
             </li>
           </ul>

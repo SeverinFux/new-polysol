@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FocusEvent, type PointerEvent } from "react";
 import type { NavItem } from "@/content/site";
-import { HandDrawnArrow } from "./ui/HandDrawnArrow";
+import { Arrow } from "./ui/Arrow";
 
 const linkClasses =
   "type-nav text-ink underline-offset-6 hover:underline";
@@ -121,7 +121,7 @@ export function ServicesMenu({ item }: { item: NavItem }) {
                       {child.description}
                     </span>
                   </span>
-                  <HandDrawnArrow className="w-26 shrink-0 text-hero opacity-0 motion-safe:transition-all motion-safe:duration-300 group-hover:translate-x-2 group-hover:opacity-100 group-focus-visible:opacity-100" />
+                  <Arrow className="w-26 shrink-0 text-hero opacity-0 motion-safe:transition-all motion-safe:duration-300 group-hover:translate-x-2 group-hover:opacity-100 group-focus-visible:opacity-100" />
                 </Link>
               </li>
             ))}

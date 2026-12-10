@@ -1,7 +1,7 @@
 import { company } from "@/content/site";
 import { ContactMailLink } from "./ContactMailLink";
 import { buttonClasses } from "./ui/Button";
-import { HandDrawnArrow } from "./ui/HandDrawnArrow";
+import { Arrow } from "./ui/Arrow";
 
 const arrowMotion = "shrink-0 motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-4";
 
@@ -31,7 +31,7 @@ export function ContactDirect({ className = "" }: { className?: string }) {
         className={`group ${buttonClasses("md")} col-span-2 row-start-2 mt-20 w-full sm:w-auto lg:mt-[calc(var(--spacing)*24)]`}
       >
         Jetzt anrufen
-        <HandDrawnArrow className={`w-30 ${arrowMotion}`} />
+        <Arrow className={`w-30 ${arrowMotion}`} />
       </a>
 
       {/* Handy: rechts neben der Nummer, etwas kleiner. Ab Tablet: unter dem Button, mit oranger Linie. */}

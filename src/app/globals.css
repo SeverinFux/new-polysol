@@ -34,6 +34,7 @@
   --color-line: #c9d1dd; /* Linien und Feldränder */
   --color-header: #f3f3f3; /* Kopf- und Fusszeile */
   --color-ember: #d9773d; /* Akzent aus dem Hero-Bild, nur in kleinen Details */
+  --color-sun: #e76900; /* Logo-Orange: Text-Hover (Hero, Footer) und Kontakt-Button */
   --color-error: #b42318;
 }
 

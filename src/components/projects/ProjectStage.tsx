@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type ReactNode } from "react";
 import { mobileImage, projectHref, projectInquiry, standardBilder, type Project } from "@/content/projects";
-import { HandDrawnArrow } from "../ui/HandDrawnArrow";
+import { Arrow } from "../ui/Arrow";
 import { ProjectMedia } from "./parts";
 
 /*
@@ -193,7 +193,7 @@ export function ProjectStage({ projects }: { projects: Project[] }) {
               className="type-link group inline-flex h-48 shrink-0 items-center gap-12 bg-white px-24 font-medium whitespace-nowrap text-hero hover:bg-mist motion-safe:transition-colors motion-safe:duration-300 lg:h-[max(46px,calc(var(--spacing)*52))] lg:px-[calc(var(--spacing)*28)]"
             >
               {projectInquiry.button}
-              <HandDrawnArrow className="w-26 shrink-0 motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-4" />
+              <Arrow className="w-26 shrink-0 motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-4" />
             </Link>
           </div>
         </div>
@@ -224,7 +224,7 @@ function ArrowLink({
       {...props}
     >
       {children}
-      <HandDrawnArrow className="w-22 shrink-0 text-hero motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-4 lg:w-[max(20px,calc(var(--spacing)*24))]" />
+      <Arrow className="w-22 shrink-0 text-hero motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-4 lg:w-[max(20px,calc(var(--spacing)*24))]" />
     </Link>
   );
 }

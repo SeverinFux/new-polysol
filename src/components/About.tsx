@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { about } from "@/content/landing";
+import { Arrow } from "./ui/Arrow";
 import { Reveal } from "./ui/Reveal";
 import { SiteImage } from "./ui/SiteImage";
 
@@ -52,9 +53,9 @@ export function About() {
             {about.link.label}
             <span
               aria-hidden
-              className="ml-6 inline-block text-hero motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-2 group-hover:-translate-y-2"
+              className="ml-8 inline-block text-hero motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-2 group-hover:-translate-y-2"
             >
-              ↗
+              <Arrow className="w-[1.3em] -rotate-45" />
             </span>
           </Link>
         </Reveal>

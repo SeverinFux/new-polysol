@@ -9,7 +9,7 @@ import { ContactDirect } from "./ContactDirect";
 const personTile = (index: number) => (index % 2 === 0 ? "bg-tile-light" : "bg-tile-dark");
 
 /** Links im dunklen Unterteil: weiss, feine Unterstreichung. */
-const underline = "underline decoration-white/30 underline-offset-4 hover:decoration-white";
+const underline = "underline decoration-white/30 underline-offset-4 hover:text-sun hover:decoration-sun";
 
 /*
  * Fusszeile – auf jeder Seite gleich, in zwei Teilen:

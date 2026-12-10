@@ -9,13 +9,13 @@ import {
   type ServiceDetail,
 } from "@/content/services";
 import { ServiceCard } from "./ServiceCard";
-import { HandDrawnArrow } from "./ui/HandDrawnArrow";
+import { Arrow } from "./ui/Arrow";
 import { Reveal } from "./ui/Reveal";
 import { SiteImage } from "./ui/SiteImage";
 
 /*
  * Unterseite einer Dienstleistung.
- * Übernimmt Elemente der Startseite (Foto mit versetzter Farbfläche, handgezeichnete Pfeile,
+ * Übernimmt Elemente der Startseite (Foto mit versetzter Farbfläche, Pfeile,
  * Kacheln, Hero-Foto), ordnet sie aber anders an:
  *   1. Kopf: Titel links, Foto rechts bis an den Rand, darüber eine Leiste mit Sprunglinks
  *   2. Getöntes Band: Einleitung und Leistungen
@@ -96,7 +96,7 @@ export function ServicePage({ service }: { service: ServiceDetail }) {
                   index > 0 ? "border-l border-line" : ""
                 }`}
               >
-                <HandDrawnArrow className="hidden w-20 rotate-90 text-hero sm:block motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-y-2" />
+                <Arrow className="hidden w-20 rotate-90 text-hero sm:block motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-y-2" />
                 {anchor.label}
               </a>
             ))}
@@ -180,7 +180,7 @@ export function ServicePage({ service }: { service: ServiceDetail }) {
                   <p className="type-body title-space text-white/80">{step.text}</p>
                 </Reveal>
                 {index < processSteps.length - 1 && (
-                  <HandDrawnArrow className="absolute top-4 -right-[calc(var(--spacing)*46)] hidden w-[calc(var(--spacing)*36)] text-white/70 lg:block" />
+                  <Arrow className="absolute top-4 -right-[calc(var(--spacing)*46)] hidden w-[calc(var(--spacing)*36)] text-white/70 lg:block" />
                 )}
               </li>
             ))}
