@@ -163,9 +163,14 @@ export function SiteFooter() {
               © 2026 {company.name} · {company.address.street}, {company.address.postalCode} {company.address.city}{" "}
               {company.address.canton}
             </p>
-            <a href="#top" className={underline}>
-              Nach oben
-            </a>
+            <div className="flex gap-24">
+              <Link href="/impressum" className={underline}>
+                Impressum
+              </Link>
+              <a href="#top" className={underline}>
+                Nach oben
+              </a>
+            </div>
           </div>
 
         </div>

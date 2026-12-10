@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { hero } from "@/content/landing";
 import { serviceHref, services } from "@/content/services";
 import { HandDrawnArrow } from "./ui/HandDrawnArrow";
+import { HeroLine } from "./HeroLine";
 
 const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperties;
 
@@ -50,6 +51,8 @@ export function Hero() {
         */}
         <div className="absolute inset-0 bg-hero opacity-100 mix-blend-color" />
         <div className="absolute inset-0 bg-hero/80 md:bg-transparent md:bg-linear-to-r md:from-hero/88 md:via-hero/80 md:to-hero/72" />
+        {/* Über dem eingefärbten Bild, aber noch im Ausschnitt, der beim Laden aufzieht. */}
+        <HeroLine />
       </div>
 
       <div className="page-container relative py-96 md:py-[128px] lg:py-[calc(var(--spacing)*160)]">

@@ -168,7 +168,7 @@ export function ServicePage({ service }: { service: ServiceDetail }) {
               So arbeiten wir
             </h2>
             <p className="type-lead title-space text-white/80">
-              Vier Schritte, ein Ansprechpartner – vom ersten Gespräch bis lange nach dem Projekt.
+              Vier Schritte, feste Ansprechpartner – vom ersten Gespräch bis lange nach dem Projekt.
             </p>
           </Reveal>
 

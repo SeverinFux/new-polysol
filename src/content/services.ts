@@ -121,7 +121,7 @@ export const services: ServiceDetail[] = [
     },
     teaser:
       "Hardware, Hosting und Telefonie aus einer Hand, dazu Wartung und Support – auch per Fernwartung.",
-    lead: "Eine IT, die einfach läuft – und ein Ansprechpartner für alles.",
+    lead: "Eine IT, die einfach läuft – und feste Ansprechpartner für alles.",
     intro:
       "Als IT-Generalunternehmer kümmern wir uns um alles, was Ihre IT am Laufen hält: von Hardware, Hosting und Telefonie bis zu Wartung und Support. Und wir koordinieren Ihre Lieferanten, damit Sie sich auf Ihr Kerngeschäft konzentrieren können.",
     offerings: [

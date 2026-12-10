@@ -20,6 +20,26 @@ export const company = {
   },
 } as const;
 
+/**
+ * Verantwortlich für die Website (Impressum).
+ * E-Mail noch offen: solange leer, steht auf /impressum sichtbar «E-Mail: noch ausstehend».
+ * Adresse optional: erscheint nur, wenn eingetragen.
+ */
+export const webResponsible = {
+  name: "Noe Studiger",
+  address: "",
+  email: "",
+};
+
+/** Firma, die die Website umgesetzt hat (Impressum). */
+export const webAgency = {
+  name: "Coact",
+  website: "coactcf.ch",
+  /** Zuständig bei Coact für diese Website. */
+  person: "Severin Fux",
+  href: "https://coactcf.ch",
+};
+
 export type ContactPerson = {
   name: string;
   role: string;
