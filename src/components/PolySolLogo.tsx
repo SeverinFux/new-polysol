@@ -1,27 +1,30 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef } from "react";
 
 /**
  * PolySol-Logo als Inline-SVG (gestochen scharf in jeder Grösse, keine Bilddatei nötig).
  *
- * `animated`: Beim Laden ploppen die Pixel nacheinander auf (vom Zeichen nach aussen), die beiden
- * Hälften des Zeichens gleiten zusammen und die Buchstaben steigen weich ein. Auf Hover rücken die
- * Pixel leicht ab. Respektiert «Bewegung reduzieren». CSS dazu: `.logo-anim` in globals.css.
+ * `animated`: Beim Erscheinen fliegen kleine Zellen von überall her zusammen und setzen das Zeichen
+ * zusammen (von oben links nach unten rechts), danach ploppen die Pixel auf und die Buchstaben
+ * steigen ein. Auf Hover rücken die Pixel leicht ab. Respektiert «Bewegung reduzieren».
+ * CSS dazu: `.logo-anim` in globals.css (verhindert ein kurzes Aufblitzen des fertigen Logos).
  *
  * `idPrefix` hält die Verlaufs-IDs eindeutig, wenn das Logo mehrfach auf der Seite steht.
  */
 
-/** Pixel links vom Zeichen, sortiert nach Abstand zum Zeichen (nahe zuerst) – das ist die Einblend-Reihenfolge. */
+/** Pixel links vom Zeichen, in der Reihenfolge, in der sie aufploppen. */
 const pixels: { fill: string; d: string }[] = [
-  { fill: "#048ad1", d: "M59,55 L59,72 L77,72 L77,58 L78,57 L77,55 Z" },
-  { fill: "#1496c5", d: "M65,32 L65,35 L64,36 L64,42 L65,43 L66,42 L76,42 L76,32 Z" },
-  { fill: "#046cba", d: "M33,81 L33,97 L46,97 L49,96 L49,81 Z" },
-  { fill: "#f9a819", d: "M38,61 L38,72 L48,72 L49,71 L48,70 L49,68 L49,61 Z" },
-  { fill: "#0796d6", d: "M87,16 L87,31 L103,31 L103,16 Z" },
-  { fill: "#fcb81d", d: "M38,36 L38,49 L51,49 L52,48 L52,36 Z" },
   { fill: "#fec213", d: "M47,8 L46,9 L46,21 L58,21 L59,20 L59,9 L48,9 Z" },
-  { fill: "#098bce", d: "M9,77 L8,78 L8,87 L18,87 L18,78 L17,77 Z" },
-  { fill: "#feb525", d: "M16,52 L16,60 L17,61 L22,61 L23,60 L24,61 L25,60 L25,52 Z" },
+  { fill: "#0796d6", d: "M87,16 L87,31 L103,31 L103,16 Z" },
   { fill: "#fec315", d: "M18,20 L18,31 L30,31 L30,20 Z" },
+  { fill: "#1496c5", d: "M65,32 L65,35 L64,36 L64,42 L65,43 L66,42 L76,42 L76,32 Z" },
+  { fill: "#fcb81d", d: "M38,36 L38,49 L51,49 L52,48 L52,36 Z" },
+  { fill: "#feb525", d: "M16,52 L16,60 L17,61 L22,61 L23,60 L24,61 L25,60 L25,52 Z" },
+  { fill: "#048ad1", d: "M59,55 L59,72 L77,72 L77,58 L78,57 L77,55 Z" },
+  { fill: "#f9a819", d: "M38,61 L38,72 L48,72 L49,71 L48,70 L49,68 L49,61 Z" },
+  { fill: "#098bce", d: "M9,77 L8,78 L8,87 L18,87 L18,78 L17,77 Z" },
+  { fill: "#046cba", d: "M33,81 L33,97 L46,97 L49,96 L49,81 Z" },
 ];
 
 const halfTop =
@@ -61,7 +64,110 @@ const letters: { tone: "orange" | "blue"; d: string; evenOdd?: boolean }[] = [
   { tone: "blue", d: "M927,48 L927,166 L1022,166 L1022,141 L954,141 L953,140 L953,48 Z" },
 ];
 
-const delay = (i: number) => ({ "--i": i }) as CSSProperties;
+const SVG_NS = "http://www.w3.org/2000/svg";
+/** Kantenlänge einer Zelle, aus denen sich das Zeichen zusammensetzt (in Logo-Einheiten). */
+const CELL = 6;
+
+/**
+ * Einstiegsanimation: Das Zeichen wird in kleine Zellen zerlegt, die von zufälligen Punkten
+ * herfliegen und sich zum Zeichen fügen; danach ploppen die Pixel auf und die Buchstaben steigen ein.
+ * Gibt eine Aufräumfunktion zurück.
+ */
+function playIntro(svg: SVGSVGElement, id: (name: string) => string) {
+  const mark = svg.querySelector<SVGGElement>(".logo-mark")!;
+  const cellGroup = svg.querySelector<SVGGElement>(".logo-cells")!;
+  const halves: [SVGPathElement, string][] = [
+    [svg.querySelector<SVGPathElement>(".logo-half-top")!, "top"],
+    [svg.querySelector<SVGPathElement>(".logo-half-bottom")!, "bottom"],
+  ];
+  const running: Animation[] = [];
+  const pt = svg.createSVGPoint();
+  const covers = (p: SVGPathElement, x: number, y: number) =>
+    [[0, 0], [CELL, 0], [0, CELL], [CELL, CELL], [CELL / 2, CELL / 2]].some(([a, b]) => {
+      pt.x = x + a;
+      pt.y = y + b;
+      return p.isPointInFill(pt);
+    });
+
+  const cells: { r: SVGRectElement; x: number; y: number }[] = [];
+  for (let y = 34; y < 186; y += CELL)
+    for (let x = 55; x < 218; x += CELL)
+      for (const [p, part] of halves) {
+        if (!covers(p, x, y)) continue;
+        const r = document.createElementNS(SVG_NS, "rect");
+        r.setAttribute("x", String(x - 0.3));
+        r.setAttribute("y", String(y - 0.3));
+        r.setAttribute("width", String(CELL + 0.6));
+        r.setAttribute("height", String(CELL + 0.6));
+        r.setAttribute("fill", `url(#${id(part)})`);
+        r.setAttribute("clip-path", `url(#${id(`clip-${part}`)})`);
+        r.style.transformBox = "fill-box";
+        r.style.transformOrigin = "center";
+        cellGroup.appendChild(r);
+        cells.push({ r, x, y });
+      }
+  mark.style.visibility = "hidden";
+
+  const maxD = Math.max(1, ...cells.map((c) => c.x - 55 + (c.y - 34)));
+  for (const { r, x, y } of cells) {
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 140 + Math.random() * 200;
+    const dx = Math.round(Math.cos(ang) * dist);
+    const dy = Math.round(Math.sin(ang) * dist * 0.6);
+    const rot = Math.round(Math.random() * 120 - 60);
+    const delay = ((x - 55 + (y - 34)) / maxD) * 0.7 + Math.random() * 0.2;
+    running.push(
+      r.animate(
+        [
+          { opacity: 0, transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg)` },
+          { opacity: 1, offset: 0.3 },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 800, delay: delay * 1000, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" },
+      ),
+    );
+  }
+  const cellAnims = running.slice();
+  const done = 1.7;
+
+  svg.querySelectorAll<SVGPathElement>(".logo-px").forEach((p, i) =>
+    running.push(
+      p.animate(
+        [
+          { opacity: 0, transform: "scale(0)" },
+          { opacity: 1, transform: "scale(1.25)", offset: 0.7 },
+          { opacity: 1, transform: "scale(1)" },
+        ],
+        { duration: 400, delay: (done - 0.5 + i * 0.04) * 1000, easing: "ease-out", fill: "both" },
+      ),
+    ),
+  );
+  svg.querySelectorAll<SVGPathElement>(".logo-letter").forEach((p, i) =>
+    running.push(
+      p.animate([{ opacity: 0, transform: "translateY(40px)" }, { opacity: 1, transform: "none" }], {
+        duration: 500,
+        delay: (done - 0.4 + i * 0.07) * 1000,
+        easing: "cubic-bezier(.2,.9,.3,1)",
+        fill: "both",
+      }),
+    ),
+  );
+
+  let cancelled = false;
+  const finish = () => {
+    mark.style.visibility = "";
+    cellGroup.replaceChildren();
+  };
+  Promise.all(cellAnims.map((a) => a.finished))
+    .then(() => !cancelled && finish())
+    .catch(() => {});
+
+  return () => {
+    cancelled = true;
+    running.forEach((a) => a.cancel());
+    finish();
+  };
+}
 
 export function PolySolLogo({
   idPrefix,
@@ -75,9 +181,26 @@ export function PolySolLogo({
   className?: string;
 }) {
   const id = (name: string) => `${idPrefix}-${name}`;
+  const ref = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    const svg = ref.current;
+    if (!animated || !svg) return;
+    let stop: (() => void) | undefined;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Die Animationen setzen ihren Startzustand sofort (fill: both) – erst danach das CSS-Verstecken lösen.
+      stop = playIntro(svg, (name) => `${idPrefix}-${name}`);
+    }
+    svg.classList.add("logo-ready");
+    return () => {
+      stop?.();
+      svg.classList.remove("logo-ready");
+    };
+  }, [animated, idPrefix]);
 
   return (
     <svg
+      ref={ref}
       viewBox="0 0 1031 192"
       role="img"
       aria-label={title}
@@ -104,16 +227,26 @@ export function PolySolLogo({
           <stop offset=".5" stopColor="#0286ce" />
           <stop offset="1" stopColor="#0264b2" />
         </linearGradient>
+        <clipPath id={id("clip-top")} clipPathUnits="userSpaceOnUse">
+          <path d={halfTop} />
+        </clipPath>
+        <clipPath id={id("clip-bottom")} clipPathUnits="userSpaceOnUse">
+          <path d={halfBottom} />
+        </clipPath>
       </defs>
 
       <g className="logo-pixels">
         {pixels.map((p, i) => (
-          <path key={i} className="logo-px" fill={p.fill} d={p.d} style={delay(i)} />
+          <path key={i} className="logo-px" fill={p.fill} d={p.d} />
         ))}
       </g>
 
-      <path className="logo-half-top" fill={`url(#${id("top")})`} d={halfTop} />
-      <path className="logo-half-bottom" fill={`url(#${id("bottom")})`} d={halfBottom} />
+      <g className="logo-mark">
+        <path className="logo-half-top" fill={`url(#${id("top")})`} d={halfTop} />
+        <path className="logo-half-bottom" fill={`url(#${id("bottom")})`} d={halfBottom} />
+      </g>
+      {/* Zellen der Einstiegsanimation – werden per Script erzeugt und danach wieder entfernt. */}
+      <g className="logo-cells" />
 
       <g>
         {letters.map((l, i) => (
@@ -123,7 +256,6 @@ export function PolySolLogo({
             fill={`url(#${id(l.tone)})`}
             fillRule={l.evenOdd ? "evenodd" : undefined}
             d={l.d}
-            style={delay(i)}
           />
         ))}
       </g>

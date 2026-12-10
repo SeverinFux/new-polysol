@@ -460,53 +460,26 @@
   }
 }
 
-/* PolySol-Logo (PolySolLogo.tsx, animated): Zeichen gleitet zusammen, Pixel ploppen nach aussen auf,
-   Buchstaben steigen ein. Auf Hover rücken die Pixel leicht vom Zeichen ab. */
-@keyframes logo-half-top {
-  from {
-    opacity: 0;
-    transform: translate(-10px, -10px);
+/* PolySol-Logo (PolySolLogo.tsx, animated): Die Einstiegsanimation läuft per Script. Bis es übernimmt,
+   bleibt das Logo verborgen, damit es nicht kurz fertig aufblitzt. Läuft kein Script, erscheint es nach 2 s
+   trotzdem. Auf Hover rücken die Pixel leicht vom Zeichen ab. */
+@keyframes logo-fallback {
+  to {
+    opacity: 1;
   }
 }
-@keyframes logo-half-bottom {
-  from {
-    opacity: 0;
-    transform: translate(10px, 10px);
-  }
-}
-@keyframes logo-px {
-  from {
-    opacity: 0;
-    transform: scale(0);
-  }
-}
-@keyframes logo-letter {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
+.logo-anim {
+  overflow: visible;
 }
 .logo-px,
-.logo-letter,
-.logo-half-top,
-.logo-half-bottom {
+.logo-letter {
   transform-box: fill-box;
   transform-origin: center;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .logo-anim .logo-half-top {
-    animation: logo-half-top 0.8s cubic-bezier(0.22, 0.8, 0.24, 1) 0.1s backwards;
-  }
-  .logo-anim .logo-half-bottom {
-    animation: logo-half-bottom 0.8s cubic-bezier(0.22, 0.8, 0.24, 1) 0.1s backwards;
-  }
-  .logo-anim .logo-px {
-    animation: logo-px 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
-    animation-delay: calc(0.5s + var(--i) * 60ms);
-  }
-  .logo-anim .logo-letter {
-    animation: logo-letter 0.7s cubic-bezier(0.22, 0.8, 0.24, 1) backwards;
-    animation-delay: calc(0.3s + var(--i) * 55ms);
+  .logo-anim:not(.logo-ready) {
+    opacity: 0;
+    animation: logo-fallback 0.3s 2s forwards;
   }
   .logo-anim .logo-pixels {
     transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.24, 1);
