@@ -76,7 +76,7 @@ function Layer({
     <motion.path
       d={d}
       stroke={color}
-      strokeWidth={4}
+      strokeWidth={3.7}
       strokeLinecap="round"
       pathLength={1}
       style={{ strokeDasharray: dash, strokeDashoffset: offset }}
@@ -160,8 +160,11 @@ export function HeroLine() {
         fill="none"
         className="absolute top-0 left-[65%] aspect-[1544/868] h-full min-w-full -translate-x-[65%]"
       >
-        <Streak d={d1} length={length1} from={0} travel={travel} />
-        <Streak d={d2} length={length2} from={from2} travel={travel} />
+        {/* Leicht angehoben, damit die Linie auf dem Grat liegt statt im Berg. */}
+        <g transform="translate(0 -4)">
+          <Streak d={d1} length={length1} from={0} travel={travel} />
+          <Streak d={d2} length={length2} from={from2} travel={travel} />
+        </g>
       </svg>
     </div>
   );
