@@ -5,6 +5,7 @@ import { hero } from "@/content/landing";
 import { serviceHref, services } from "@/content/services";
 import { Arrow } from "./ui/Arrow";
 import { AccentedText } from "./AccentWord";
+import { HeroImage } from "./HeroImage";
 import { HeroLine } from "./HeroLine";
 
 const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperties;
@@ -18,7 +19,7 @@ function HeroBackground() {
   return (
     <picture>
       <source media="(min-width: 768px)" srcSet={desktop.srcSet} sizes={desktop.sizes} />
-      <img
+      <HeroImage
         {...mobile}
         alt={hero.background.alt}
         className="object-cover object-[var(--pos-mobile)] md:object-[var(--pos)]"

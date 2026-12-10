@@ -8,6 +8,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { useEffect } from "react";
+import { onHeroImageReady } from "./heroReady";
 
 // Die Linie aus public/images/hero-linie.svg, in ihre zwei Teile getrennt (dazwischen liegt der Nebel).
 const d1 =
@@ -145,8 +146,15 @@ export function HeroLine() {
 
   useEffect(() => {
     travel.jump(0);
-    const controls = animate(travel, total, { duration: total / speed, ease });
-    return () => controls.stop();
+    // Erst zeichnen, wenn das Hintergrundfoto geladen ist.
+    let controls: ReturnType<typeof animate> | undefined;
+    const unsubscribe = onHeroImageReady(() => {
+      controls = animate(travel, total, { duration: total / speed, ease });
+    });
+    return () => {
+      unsubscribe();
+      controls?.stop();
+    };
   }, [travel]);
 
   return (

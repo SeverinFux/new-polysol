@@ -2,6 +2,7 @@
 
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { useEffect, useRef } from "react";
+import { onHeroImageReady } from "./heroReady";
 import { heroLineDrawn, heroTravel } from "./HeroLine";
 
 /** Verlauf wie in den Buchstaben des Logos: oben Goldgelb, unten tiefes Orange. */
@@ -76,13 +77,18 @@ export function AccentWord({ children, trigger = "scroll" }: { children: string;
 
     let cleanup = () => {};
     if (trigger === "hero") {
-      playFill(timing.heroFillStart);
+      // Erst wenn das Hintergrundfoto geladen ist (gleichzeitig mit der Hero-Linie).
       let sheenStarted = false;
-      cleanup = heroTravel.on("change", (value) => {
+      const stopTravel = heroTravel.on("change", (value) => {
         if (sheenStarted || value < heroLineDrawn) return;
         sheenStarted = true;
         playSheen();
       });
+      const unsubscribe = onHeroImageReady(() => playFill(timing.heroFillStart));
+      cleanup = () => {
+        stopTravel();
+        unsubscribe();
+      };
     } else if (ref.current) {
       const observer = new IntersectionObserver(
         ([entry]) => {
