@@ -3,7 +3,7 @@
 import {
   animate,
   motion,
-  useMotionValue,
+  motionValue,
   useTransform,
   type MotionValue,
 } from "motion/react";
@@ -76,7 +76,7 @@ function Layer({
     <motion.path
       d={d}
       stroke={color}
-      strokeWidth={4}
+      strokeWidth={3.7}
       strokeLinecap="round"
       pathLength={1}
       style={{ strokeDasharray: dash, strokeDashoffset: offset }}
@@ -132,11 +132,19 @@ const length2 = 422;
 const from2 = length1 + tail + gap;
 const total = from2 + length2 + tail;
 
+/**
+ * Wie weit der Lichtpunkt auf dem ganzen Weg ist (SVG-Einheiten, 0 bis «total»). Ausserhalb der
+ * Komponente, damit HeroAccent den Glanz auf «persönlicher» genau dann startet, wenn die Linie fertig ist.
+ */
+export const heroTravel = motionValue(0);
+/** Die Spitze hat das Ende von Linie 2 erreicht: Die Linie ist fertig gezeichnet. */
+export const heroLineDrawn = from2 + length2;
+
 export function HeroLine() {
-  // Wie weit der Lichtpunkt auf dem ganzen Weg ist (SVG-Einheiten, 0 bis «total»).
-  const travel = useMotionValue(0);
+  const travel = heroTravel;
 
   useEffect(() => {
+    travel.jump(0);
     const controls = animate(travel, total, { duration: total / speed, ease });
     return () => controls.stop();
   }, [travel]);
@@ -152,8 +160,11 @@ export function HeroLine() {
         fill="none"
         className="absolute top-0 left-[65%] aspect-[1544/868] h-full min-w-full -translate-x-[65%]"
       >
-        <Streak d={d1} length={length1} from={0} travel={travel} />
-        <Streak d={d2} length={length2} from={from2} travel={travel} />
+        {/* Leicht angehoben, damit die Linie auf dem Grat liegt statt im Berg. */}
+        <g transform="translate(0 -4)">
+          <Streak d={d1} length={length1} from={0} travel={travel} />
+          <Streak d={d2} length={length2} from={from2} travel={travel} />
+        </g>
       </svg>
     </div>
   );

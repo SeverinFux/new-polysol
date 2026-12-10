@@ -17,21 +17,23 @@ export type ImageAsset = {
 
 export const hero = {
   title: "Wir sind Ihr persönlicher IT-Partner.",
+  /** Wort im Titel, das orange wird (muss genau so im Titel vorkommen). */
+  accent: "persönlicher",
   lead: "Wir entwickeln, optimieren und betreuen Ihre IT.",
   more: "Alle Leistungen",
   moreHref: "/#dienstleistungen",
-  // Foto: Pilatus über dem Wald, im Bild bereits blau eingefärbt. Auf dem Handy erscheint die
-  // Hochformat-Fassung (`backgroundMobile`), ab Tablet-Breite das Querformat.
+  // Foto: Pilatus über dem Wald, farbkorrigiert mit Abendlicht am Gipfel. Auf dem Handy erscheint die
+  // Hochformat-Fassung (`backgroundMobile`, Ausschnitt aus dem Querformat), ab Tablet das Querformat.
   background: {
-    src: "/images/hero-berg.jpg",
+    src: "/images/hero-berg-v4.jpg",
     alt: "",
     // Oben ausgerichtet, damit möglichst viel Himmel sichtbar bleibt.
     position: "65% 0%",
   } as ImageAsset,
   backgroundMobile: {
-    src: "/images/hero-berg-mobil.jpg",
+    src: "/images/hero-berg-mobil-v4.jpg",
     alt: "",
-    position: "50% 0%",
+    position: "45% 0%",
   } as ImageAsset,
 };
 

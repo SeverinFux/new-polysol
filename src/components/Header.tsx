@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HomeLink } from "./HomeLink";
 import { serviceHref, services } from "@/content/services";
 import { contactNavItem, navItems, type NavItem } from "@/content/site";
 import { MobileNav } from "./MobileNav";
@@ -27,7 +28,7 @@ export function Header() {
     <header className="relative z-40 border-b border-line bg-white">
       <div className="page-container relative flex h-64 items-center md:h-72 lg:h-[calc(var(--spacing)*80)]">
         {/* Logo freigestellt (transparenter Hintergrund), darum funktioniert es auf Hell und Dunkel. */}
-        <Link href="/" className="block w-[148px] md:w-[168px] lg:w-[calc(var(--spacing)*196)]">
+        <HomeLink className="block w-[148px] md:w-[168px] lg:w-[calc(var(--spacing)*196)]">
           <Image
             src="/images/polysol-logo-transparent.png"
             alt="PolySol GmbH – zur Startseite"
@@ -35,9 +36,10 @@ export function Header() {
             height={210}
             priority
             sizes="(min-width: 1024px) 196px, 168px"
-            className="block h-auto w-full"
+            className="block h-auto w-full select-none"
+            draggable={false}
           />
-        </Link>
+        </HomeLink>
 
         <nav aria-label="Hauptnavigation" className="nav-reveal ml-auto hidden lg:block">
           <ul className="flex items-center gap-[calc(var(--spacing)*32)]">
@@ -56,7 +58,7 @@ export function Header() {
               ),
             )}
             <li>
-              <ButtonLink href={contactNavItem.href} size="sm" arrow={false}>
+              <ButtonLink href={contactNavItem.href} size="sm" tone="accent" arrow={false}>
                 {contactNavItem.label}
               </ButtonLink>
             </li>

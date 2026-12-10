@@ -20,7 +20,7 @@ export function ContactMailLink({ className = "" }: { className?: string }) {
   return (
     <a
       href={href}
-      className={`type-lead mt-6 inline-block text-ink underline decoration-line underline-offset-4 hover:decoration-ink ${className}`}
+      className={`type-lead mt-6 inline-block text-ink underline decoration-line underline-offset-4 hover:text-sun hover:decoration-sun motion-safe:transition-colors motion-safe:duration-300 ${className}`}
     >
       {company.email}
     </a>

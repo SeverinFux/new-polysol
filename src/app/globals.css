@@ -34,6 +34,7 @@
   --color-line: #c9d1dd; /* Linien und Feldränder */
   --color-header: #f3f3f3; /* Kopf- und Fusszeile */
   --color-ember: #d9773d; /* Akzent aus dem Hero-Bild, nur in kleinen Details */
+  --color-sun: #e76900; /* Logo-Orange: Text-Hover (Hero, Footer) und Kontakt-Button */
   --color-error: #b42318;
 }
 
@@ -443,5 +444,18 @@
   [data-fade]:not([data-fade-state="in"]) {
     opacity: 0;
     transform: translateY(12px);
+  }
+}
+
+/*
+ * Hero-Foto auf sehr breiten Bildschirmen: Ist der Hero breiter als 3 : 1, füllt das Foto die Breite
+ * nicht mehr (siehe photoArea in Hero.tsx). Nur dann läuft es links lang und weich ins Blau aus, damit
+ * keine Kante sichtbar ist. Der Container ist die Bildfläche des Heros (container-type: size).
+ */
+@media (width >= 64rem) {
+  @container (aspect-ratio > 3) {
+    .hero-photo-area {
+      mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.35) 20%, #000 55%);
+    }
   }
 }

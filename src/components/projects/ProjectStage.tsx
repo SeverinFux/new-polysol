@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type ReactNode } from "react";
 import { mobileImage, projectHref, projectInquiry, standardBilder, type Project } from "@/content/projects";
-import { HandDrawnArrow } from "../ui/HandDrawnArrow";
+import { Arrow } from "../ui/Arrow";
+import { orangeSteps } from "../ui/orange";
 import { ProjectMedia } from "./parts";
 
 /*
@@ -190,10 +191,16 @@ export function ProjectStage({ projects }: { projects: Project[] }) {
             <Link
               href={projectInquiry.href}
               onFocus={() => show(STANDARD)}
-              className="type-link group inline-flex h-48 shrink-0 items-center gap-12 bg-white px-24 font-medium whitespace-nowrap text-hero hover:bg-mist motion-safe:transition-colors motion-safe:duration-300 lg:h-[max(46px,calc(var(--spacing)*52))] lg:px-[calc(var(--spacing)*28)]"
+              className="type-link group inline-flex h-48 shrink-0 items-center gap-12 bg-white px-24 font-medium whitespace-nowrap text-hero hover:bg-sun hover:text-white motion-safe:transition-colors motion-safe:duration-300 lg:h-[max(46px,calc(var(--spacing)*52))] lg:px-[calc(var(--spacing)*28)]"
             >
               {projectInquiry.button}
-              <HandDrawnArrow className="w-26 shrink-0 motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-4" />
+              {/* Schräg nach unten: der Kontaktbereich folgt weiter unten (wie «Individuelle Preisanfrage»). */}
+              <span
+                aria-hidden
+                className="inline-block shrink-0 motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-2 group-hover:translate-y-2"
+              >
+                <Arrow className="w-[1.3em] rotate-45" />
+              </span>
             </Link>
           </div>
         </div>
@@ -220,11 +227,11 @@ function ArrowLink({
   return (
     <Link
       href={href}
-      className={`group inline-flex shrink-0 items-center gap-10 whitespace-nowrap text-ink underline decoration-ink/25 decoration-1 underline-offset-[0.3em] hover:text-hero hover:decoration-hero motion-safe:transition-colors motion-safe:duration-300 ${className}`}
+      className={`group inline-flex shrink-0 items-center gap-10 whitespace-nowrap text-ink underline decoration-ink/25 decoration-1 underline-offset-[0.3em] hover:text-sun hover:decoration-sun motion-safe:transition-colors motion-safe:duration-300 ${className}`}
       {...props}
     >
       {children}
-      <HandDrawnArrow className="w-22 shrink-0 text-hero motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-4 lg:w-[max(20px,calc(var(--spacing)*24))]" />
+      <Arrow className="w-22 shrink-0 text-hero group-hover:text-sun motion-safe:transition-[color,transform] motion-safe:duration-300 group-hover:translate-x-4 lg:w-[max(20px,calc(var(--spacing)*24))]" />
     </Link>
   );
 }
@@ -258,14 +265,47 @@ function ProjectRow({
       onMouseEnter={onActivate}
       style={style}
       // Hover «Spotlight»: Die übrigen Projekte treten zurück (Deckkraft), über dem aktiven zieht
-      // sich die Trennlinie in PolySol-Blau von links nach rechts nach. Titel blau, Pfeil nach rechts.
+      // sich die Trennlinie in dunklerem Orange von links nach rechts nach. Titel blau, Pfeil nach rechts.
       className={`group/row relative scroll-mt-[120px] border-t border-ink py-28 md:py-32 lg:py-[calc(var(--spacing)*36)] ${className}`}
     >
-      {/* Linienzug: liegt auf der oberen Trennlinie und wächst von links (nur Desktop mit Maus/Tastatur). */}
+      {/* Projektmarke: ein oranges Quadrat am Anfang der Trennlinie, je Projekt eine Stufe dunkler.
+          Hover (Desktop): Das Quadrat fliesst an der Spitze des Linienzugs nach rechts, wird am Ende
+          kleiner und gibt ein winziges Quadrat frei – Abschluss wie beim letzten Schritt von
+          «So arbeiten wir» (6 px + 4 px, je 5 px Abstand). Beim Verlassen läuft alles rückwärts. */}
       <span
         aria-hidden
-        className={`absolute inset-x-0 -top-px hidden h-[2px] origin-left bg-hero motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] lg:block ${
-          active ? "scale-x-100" : "scale-x-0"
+        className={`absolute top-[-0.5px] z-10 -translate-y-1/2 ${
+          active
+            ? "left-0 size-10 lg:left-[calc(100%-15px)] lg:size-6 motion-safe:[transition:left_700ms_cubic-bezier(0.22,1,0.36,1),width_250ms_ease-out_600ms,height_250ms_ease-out_600ms]"
+            : "left-0 size-10 motion-safe:[transition:left_600ms_cubic-bezier(0.22,1,0.36,1)_250ms,width_200ms_ease-out_100ms,height_200ms_ease-out_100ms]"
+        }`}
+        style={{ backgroundColor: orangeSteps[index % orangeSteps.length] }}
+      >
+        {/* Winziges Quadrat: liegt in gleicher Farbe unsichtbar im grossen und gleitet am Ende heraus. */}
+        <span
+          className={`absolute top-1/2 size-4 -translate-y-1/2 ${
+            active
+              ? "left-[3px] lg:left-[calc(100%+5px)] motion-safe:[transition:left_300ms_cubic-bezier(0.22,1,0.36,1)_750ms]"
+              : "left-[3px] motion-safe:[transition:left_200ms_ease-in]"
+          }`}
+          style={{ backgroundColor: "inherit" }}
+        />
+      </span>
+      {/* Am Ende deckt ein weisses Stück die dunkle Linie zwischen den Abschlussquadraten ab. Es blendet
+          schon ein, wenn das Quadrat ~95 % des Wegs hat (Easing: nach ~330 ms), damit nichts nachruckelt.
+          Beim Verlassen wartet es, bis die Quadrate wieder vereint sind und losfahren (250 ms). */}
+      <span
+        aria-hidden
+        className={`absolute -top-px right-0 hidden h-px w-[20px] bg-white lg:block ${
+          active ? "opacity-100 motion-safe:transition-opacity motion-safe:duration-200 motion-safe:delay-300" : "opacity-0 motion-safe:transition-opacity motion-safe:duration-200 motion-safe:delay-250"
+        }`}
+      />
+      {/* Linienzug: liegt auf der oberen Trennlinie und wächst von links bis kurz vor die
+          Abschlussquadrate (nur Desktop mit Maus/Tastatur). */}
+      <span
+        aria-hidden
+        className={`absolute -top-px right-[20px] left-0 hidden h-[2px] origin-left bg-[#E87511] motion-safe:transition-transform motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] lg:block ${
+          active ? "scale-x-100 motion-safe:duration-700" : "scale-x-0 motion-safe:duration-600 motion-safe:delay-250"
         }`}
       />
       {/* Inhalt – tritt zurück, wenn ein anderes Projekt aktiv ist (eigenes Element: data-fade

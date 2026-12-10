@@ -9,13 +9,14 @@ import {
   type ServiceDetail,
 } from "@/content/services";
 import { ServiceCard } from "./ServiceCard";
-import { HandDrawnArrow } from "./ui/HandDrawnArrow";
+import { Arrow } from "./ui/Arrow";
+import { orangeSteps } from "./ui/orange";
 import { Reveal } from "./ui/Reveal";
 import { SiteImage } from "./ui/SiteImage";
 
 /*
  * Unterseite einer Dienstleistung.
- * Übernimmt Elemente der Startseite (Foto mit versetzter Farbfläche, handgezeichnete Pfeile,
+ * Übernimmt Elemente der Startseite (Foto mit versetzter Farbfläche, Pfeile,
  * Kacheln, Hero-Foto), ordnet sie aber anders an:
  *   1. Kopf: Titel links, Foto rechts bis an den Rand, darüber eine Leiste mit Sprunglinks
  *   2. Getöntes Band: Einleitung und Leistungen
@@ -24,6 +25,51 @@ import { SiteImage } from "./ui/SiteImage";
  */
 const surfaces = { light: "bg-tile-light", dark: "bg-tile-dark" } as const;
 const tint = "bg-[#f1f4f8]";
+
+/** Farben der Schrittmarken: von Schritt 1 bis 4 je eine Stufe dunkler. */
+const stepColors = orangeSteps;
+const lastColor = stepColors[stepColors.length - 1];
+/** Aufzählungsquadrate in «Was dazugehört»: alle in derselben Stufe wie Schritt 3. */
+const offeringColor = stepColors[2];
+
+/**
+ * Schrittmarke über einem Schritt (reine Dekoration): oranges Quadrat, daran eine feine weisse Linie
+ * bis zum nächsten Schritt. Beim letzten Schritt endet die Linie in zwei kleineren Quadraten.
+ * Desktop: waagrecht über dem Titel. Handy: senkrecht links; das Quadrat sitzt dort im Titel.
+ */
+function StepMarker({ index, isLast }: { index: number; isLast: boolean }) {
+  const ending = (
+    <>
+      <span className="size-6 shrink-0 max-lg:mt-5 lg:ml-5" style={{ backgroundColor: lastColor }} />
+      <span className="size-4 shrink-0 max-lg:mt-5 lg:ml-5" style={{ backgroundColor: lastColor }} />
+    </>
+  );
+
+  return (
+    <>
+      {/* Desktop: Quadrat + Linie über die Lücke bis zum nächsten Quadrat */}
+      <div aria-hidden className="mb-16 hidden h-10 items-center lg:flex">
+        <span className="size-10 shrink-0" style={{ backgroundColor: stepColors[index] }} />
+        <span
+          className={`h-px flex-1 bg-white/35 ${isLast ? "" : "-mr-[calc(var(--spacing)*56)]"}`}
+        />
+        {isLast && ending}
+      </div>
+
+      {/* Handy: senkrechte Linie links, von der Titelmitte bis zum nächsten Titel. Bezug ist der
+          Reveal-Block (relative, beginnt beim Text) – darum -left-28 bis zur Quadrat-Spalte. */}
+      <div
+        aria-hidden
+        className={`absolute top-[calc(var(--fs-h3)*0.625)] -left-28 flex w-10 flex-col items-center lg:hidden ${
+          isLast ? "bottom-0" : "-bottom-32"
+        }`}
+      >
+        <span className="w-px flex-1 bg-white/35" />
+        {isLast && ending}
+      </div>
+    </>
+  );
+}
 
 export function ServicePage({ service }: { service: ServiceDetail }) {
   const others = services.filter((other) => other.slug !== service.slug);
@@ -96,7 +142,7 @@ export function ServicePage({ service }: { service: ServiceDetail }) {
                   index > 0 ? "border-l border-line" : ""
                 }`}
               >
-                <HandDrawnArrow className="hidden w-20 rotate-90 text-hero sm:block motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-y-2" />
+                <Arrow className="hidden w-20 rotate-90 text-hero sm:block motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-y-2" />
                 {anchor.label}
               </a>
             ))}
@@ -128,10 +174,15 @@ export function ServicePage({ service }: { service: ServiceDetail }) {
                 <li key={offering.title}>
                   <Reveal delay={(index % 2) * 0.1}>
                     <h3 className="type-h3 flex items-baseline gap-12">
-                      <span aria-hidden className={`size-8 shrink-0 translate-y-[-2px] ${surfaces[service.tone]}`} />
+                      <span
+                        aria-hidden
+                        className="size-10 shrink-0 translate-y-[-2px]"
+                        style={{ backgroundColor: offeringColor }}
+                      />
                       {offering.title}
                     </h3>
-                    <p className="type-body title-space pl-20">{offering.text}</p>
+                    {/* Einzug = Quadrat (10) + Abstand (12), damit der Text unter dem Titel steht. */}
+                    <p className="type-body title-space pl-22">{offering.text}</p>
                   </Reveal>
                 </li>
               ))}
@@ -172,16 +223,24 @@ export function ServicePage({ service }: { service: ServiceDetail }) {
             </p>
           </Reveal>
 
-          <ol className="block-space grid gap-32 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[calc(var(--spacing)*56)]">
+          <ol className="block-space grid gap-32 lg:grid-cols-4 lg:gap-[calc(var(--spacing)*56)]">
             {processSteps.map((step, index) => (
-              <li key={step.title} className="relative">
-                <Reveal delay={index * 0.12}>
-                  <h3 className="type-h3 text-white">{step.title}</h3>
+              <li key={step.title} className="relative max-lg:pl-28">
+                {/* relative: fester Bezug für die Handy-Linie – auch während der Einblend-Animation
+                    (transform macht den Block sonst nur zeitweise zum Bezug, die Linie springt). */}
+                <Reveal delay={index * 0.12} className="relative">
+                  <StepMarker index={index} isLast={index === processSteps.length - 1} />
+                  <h3 className="type-h3 relative text-white">
+                    {/* Handy: Quadrat links auf Höhe des Titels */}
+                    <span
+                      aria-hidden
+                      className="absolute top-1/2 -left-28 size-10 -translate-y-1/2 lg:hidden"
+                      style={{ backgroundColor: stepColors[index] }}
+                    />
+                    {step.title}
+                  </h3>
                   <p className="type-body title-space text-white/80">{step.text}</p>
                 </Reveal>
-                {index < processSteps.length - 1 && (
-                  <HandDrawnArrow className="absolute top-4 -right-[calc(var(--spacing)*46)] hidden w-[calc(var(--spacing)*36)] text-white/70 lg:block" />
-                )}
               </li>
             ))}
           </ol>

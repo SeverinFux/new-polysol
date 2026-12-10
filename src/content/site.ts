@@ -36,7 +36,7 @@ export const webAgency = {
   name: "Coact",
   website: "coactcf.ch",
   /** Zuständig bei Coact für diese Website. */
-  person: "Severin Fux",
+  person: "Séverin Fux",
   href: "https://coactcf.ch",
 };
 
