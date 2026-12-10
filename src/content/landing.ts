@@ -17,6 +17,8 @@ export type ImageAsset = {
 
 export const hero = {
   title: "Wir sind Ihr persönlicher IT-Partner.",
+  /** Wort im Titel, das orange wird (muss genau so im Titel vorkommen). */
+  accent: "persönlicher",
   lead: "Wir entwickeln, optimieren und betreuen Ihre IT.",
   more: "Alle Leistungen",
   moreHref: "/#dienstleistungen",

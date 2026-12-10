@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { hero } from "@/content/landing";
 import { serviceHref, services } from "@/content/services";
 import { HandDrawnArrow } from "./ui/HandDrawnArrow";
+import { HeroAccent } from "./HeroAccent";
 import { HeroLine } from "./HeroLine";
 
 const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperties;
@@ -30,6 +31,19 @@ function HeroBackground() {
         }
       />
     </picture>
+  );
+}
+
+/** Der Titel mit dem Wort «hero.accent», das orange wird. */
+function AccentedTitle() {
+  const [before, after] = hero.title.split(hero.accent);
+  if (after === undefined) return hero.title;
+  return (
+    <>
+      {before}
+      <HeroAccent>{hero.accent}</HeroAccent>
+      {after}
+    </>
   );
 }
 
@@ -61,7 +75,7 @@ export function Hero() {
           className="type-display fade-up max-w-[18ch] text-white"
           style={delay(0.5)}
         >
-          {hero.title}
+          <AccentedTitle />
         </h1>
 
         <p
