@@ -446,3 +446,16 @@
     transform: translateY(12px);
   }
 }
+
+/*
+ * Hero-Foto auf sehr breiten Bildschirmen: Ist der Hero breiter als 3 : 1, füllt das Foto die Breite
+ * nicht mehr (siehe photoArea in Hero.tsx). Nur dann läuft es links lang und weich ins Blau aus, damit
+ * keine Kante sichtbar ist. Der Container ist die Bildfläche des Heros (container-type: size).
+ */
+@media (width >= 64rem) {
+  @container (aspect-ratio > 3) {
+    .hero-photo-area {
+      mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.35) 20%, #000 55%);
+    }
+  }
+}
