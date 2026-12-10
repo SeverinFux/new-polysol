@@ -481,6 +481,10 @@
     opacity: 0;
     animation: logo-fallback 0.3s 2s forwards;
   }
+  /* Fusszeile: wartet aufs Hineinscrollen – solange kein Fallback-Einblenden. */
+  .logo-anim.logo-armed:not(.logo-ready) {
+    animation: none;
+  }
   .logo-anim .logo-pixels {
     transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.24, 1);
   }

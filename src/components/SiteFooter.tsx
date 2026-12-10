@@ -116,6 +116,7 @@ export function SiteFooter() {
             <HomeLink className="block w-[216px] md:w-[248px] lg:w-[calc(var(--spacing)*300)]">
               <PolySolLogo
                 idPrefix="logo-footer"
+                animated="view"
                 title="PolySol GmbH – zur Startseite"
                 className="block h-auto w-full select-none"
               />

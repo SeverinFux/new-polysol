@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 /**
  * PolySol-Logo als Inline-SVG (gestochen scharf in jeder Grösse, keine Bilddatei nötig).
  *
- * `animated`: Beim Erscheinen fliegen kleine Zellen von überall her zusammen und setzen das Zeichen
+ * `animated` (`"load"` oder `"view"`): Beim Erscheinen fliegen kleine Zellen von überall her zusammen und setzen das Zeichen
  * zusammen (von oben links nach unten rechts), danach ploppen die Pixel auf und die Buchstaben
  * steigen ein. Auf Hover rücken die Pixel leicht ab. Respektiert «Bewegung reduzieren».
  * CSS dazu: `.logo-anim` in globals.css (verhindert ein kurzes Aufblitzen des fertigen Logos).
@@ -176,7 +176,8 @@ export function PolySolLogo({
   className,
 }: {
   idPrefix: string;
-  animated?: boolean;
+  /** `"load"`: Animation beim Laden (Kopfzeile). `"view"`: sobald das Logo ins Bild scrollt (Fusszeile). */
+  animated?: false | "load" | "view";
   title?: string;
   className?: string;
 }) {
@@ -187,14 +188,35 @@ export function PolySolLogo({
     const svg = ref.current;
     if (!animated || !svg) return;
     let stop: (() => void) | undefined;
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      // Die Animationen setzen ihren Startzustand sofort (fill: both) – erst danach das CSS-Verstecken lösen.
-      stop = playIntro(svg, (name) => `${idPrefix}-${name}`);
+    const play = () => {
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        // Die Animationen setzen ihren Startzustand sofort (fill: both) – erst danach das CSS-Verstecken lösen.
+        stop = playIntro(svg, (name) => `${idPrefix}-${name}`);
+      }
+      svg.classList.add("logo-ready");
+    };
+
+    let observer: IntersectionObserver | undefined;
+    if (animated === "view") {
+      // Script ist da: Logo bleibt verborgen, bis es ins Bild kommt (kein Fallback-Einblenden nach 2 s).
+      svg.classList.add("logo-armed");
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          observer?.disconnect();
+          play();
+        },
+        { threshold: 0.6 },
+      );
+      observer.observe(svg);
+    } else {
+      play();
     }
-    svg.classList.add("logo-ready");
+
     return () => {
+      observer?.disconnect();
       stop?.();
-      svg.classList.remove("logo-ready");
+      svg.classList.remove("logo-ready", "logo-armed");
     };
   }, [animated, idPrefix]);
 

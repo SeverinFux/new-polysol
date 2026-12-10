@@ -30,7 +30,7 @@ export function Header() {
         <HomeLink className="block w-[148px] md:w-[168px] lg:w-[calc(var(--spacing)*196)]">
           <PolySolLogo
             idPrefix="logo-header"
-            animated
+            animated="load"
             title="PolySol GmbH – zur Startseite"
             className="block h-auto w-full select-none"
           />
