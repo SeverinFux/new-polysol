@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { HomeLink } from "./HomeLink";
+import { PolySolLogo } from "./PolySolLogo";
 import { serviceHref, services } from "@/content/services";
 import { contactNavItem, navItems, type NavItem } from "@/content/site";
 import { MobileNav } from "./MobileNav";
@@ -27,17 +27,12 @@ export function Header() {
     // relative z-40: Kopfzeile und Dropdown liegen immer über dem Hero-Bild.
     <header className="relative z-40 border-b border-line bg-white">
       <div className="page-container relative flex h-64 items-center md:h-72 lg:h-[calc(var(--spacing)*80)]">
-        {/* Logo freigestellt (transparenter Hintergrund), darum funktioniert es auf Hell und Dunkel. */}
         <HomeLink className="block w-[148px] md:w-[168px] lg:w-[calc(var(--spacing)*196)]">
-          <Image
-            src="/images/polysol-logo-transparent.png"
-            alt="PolySol GmbH – zur Startseite"
-            width={1200}
-            height={210}
-            priority
-            sizes="(min-width: 1024px) 196px, 168px"
+          <PolySolLogo
+            idPrefix="logo-header"
+            animated
+            title="PolySol GmbH – zur Startseite"
             className="block h-auto w-full select-none"
-            draggable={false}
           />
         </HomeLink>
 
